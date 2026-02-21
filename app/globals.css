@@ -1,0 +1,17 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: var(--font-ibm-arabic), "IBM Plex Sans Arabic", sans-serif;
+  --color-primary: #036334;
+  --color-primary-light: #0a7b45;
+  --color-gold: #66512d;
+  --color-gold-dark: #63400f;
+  --color-gold-medium: #795f3a;
+  --color-brown-border: #efb78f;
+  --color-dark: #060613;
+  --color-gray-body: #45556c;
+}
+
+* {
+  font-family: var(--font-sans);
+}
