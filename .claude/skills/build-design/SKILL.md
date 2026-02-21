@@ -70,7 +70,9 @@ Build the <section.name> component at <section.componentPath>.
 <section.warnings, or "None">
 
 ## How to Build
-1. Call `get_design_context(nodeId="<section.figmaNodeId>")` for the design reference.
+1. **Get design reference:**
+   - If the manifest provides `subNodes` for this section, call `get_design_context` on each sub-node ID separately (the full section would truncate).
+   - Otherwise, call `get_design_context(nodeId="<section.figmaNodeId>")`.
 2. Read `.claude/skills/build-design/references/cleanup-rules.md` and apply all transformations.
 3. If direction is RTL, read `.claude/skills/build-design/references/rtl-cheatsheet.md`.
 4. Build the component with clean semantic HTML and Tailwind.
@@ -83,7 +85,6 @@ You are a web design expert, not a pixel copier. Figma output is a reference for
 - Use `@theme` token classes, not hardcoded hex.
 - Use `<img>` tags, not `next/image`. Replace all localhost URLs with asset paths listed above.
 - Fix obviously wrong assets (wrong language, placeholders) directly, or ask the team lead if unsure — never silently use broken assets.
-- If the section is too large for one `get_design_context` call, use `get_metadata` to split into sub-nodes.
 ```
 
 ### 2.3 Monitor Progress

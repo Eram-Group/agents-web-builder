@@ -101,6 +101,11 @@
           "warnings": {
             "type": "array",
             "items": { "type": "string" }
+          },
+          "subNodes": {
+            "type": "array",
+            "items": { "type": "string" },
+            "description": "For tall sections (>1500px): list of child node IDs that build agents should fetch individually via get_design_context instead of calling the main figmaNodeId (which would truncate)."
           }
         }
       }
