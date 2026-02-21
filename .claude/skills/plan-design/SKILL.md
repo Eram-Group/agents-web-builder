@@ -65,7 +65,10 @@ This page uses the "image" variant — all components should show their flattene
 
 2. **Screenshot cross-check:** Compare the screenshot with the design context. If the screenshot shows a single cohesive visual (logo, icon, badge) but the code has multiple `<img>` tags composing it → fragment, apply scan above.
 
-3. **Wrong-language content:** Text baked into images in the wrong language → **BLOCKER**.
+3. **Wrong-language content:**
+   a. Check ALL image assets for baked-in text (badges, buttons, banners). Zoom into the screenshot or read the image URL description to verify language.
+   b. Store badges (App Store, Google Play) are common offenders — verify the badge text matches the project language.
+   c. Text in the wrong language baked into images → **BLOCKER**.
 
 4. **Content issues:** Template text, placeholder data, wrong-industry copy → tag with prefix `CONTENT:` in the warnings list (e.g., "CONTENT: Body text is real estate — rewrite for Hajj/Umrah"). Do NOT report these as blockers.
 
@@ -159,7 +162,15 @@ Wait for user to confirm sections, language, and resolve all blockers. Re-fetch 
 
 ### 2.1 Download Images
 
-Organize into `public/images/<section-kebab>/` per section, `public/images/shared/` for cross-section images. Verify all downloads exist and are non-zero.
+Organize into `public/images/<section-kebab>/` per section, `public/images/shared/` for cross-section images.
+
+**Post-download validation (run for ALL images):**
+1. Verify each file exists and is non-zero
+2. Check actual file type vs extension using `file <path>`:
+   - If `file` reports "SVG" but extension is `.png` → rename to `.svg`
+   - If `file` reports "PNG/JPEG/WebP" but extension doesn't match → rename to correct extension
+3. Update the manifest image paths to reflect any renames
+4. Log: "Downloaded N images. Renamed X files with mismatched extensions."
 
 ### 2.2 Create Project Files
 

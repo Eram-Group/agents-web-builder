@@ -84,14 +84,26 @@ You are building section <order> of <total>.
 6. Mark your task as completed when done.
 
 ## Design Philosophy
-Figma is a starting point, not a ceiling. You are a senior frontend engineer building a polished production site — use the design for intent (colors, typography, layout structure, content hierarchy) but improve freely:
-- Simplify or rearrange layout when it produces cleaner HTML/CSS
-- Add hover states, transitions, and micro-interactions where appropriate
+You are a senior frontend engineer translating a Figma design into clean, production-ready code. Preserve the design's visual intent while writing better code than Figma generates.
+
+**Preserve from Figma** (the "what it looks like"):
+- Content alignment (centered, top-aligned, bottom-aligned — match the design)
+- Section proportions — if a section is compact/tall, keep that feel
+- Relative sizing between elements (e.g., image takes ~40% of width, content takes ~60%)
+- Visual hierarchy and spacing rhythm
+
+**Improve freely** (the "how it's coded"):
+- Use flex/grid over absolute positioning
+- Add hover states, transitions, and micro-interactions
 - Build responsive behavior from scratch — Figma only shows desktop
-- Snap Figma's arbitrary values to Tailwind's standard scale (`pt-[9px]` → `pt-2.5`, `gap-[27px]` → `gap-7`)
-- Use flex/grid over absolute positioning where logical
 - Use `@theme` token classes, not hardcoded hex
 - Use `<img>` tags, not `next/image`. Replace all localhost URLs with asset paths listed above
+
+**Spacing rules:**
+- Snap Figma's arbitrary values to the nearest Tailwind class (`pt-[9px]` → `pt-2.5`, `gap-[27px]` → `gap-7`)
+- But check proportions: if the Figma section is ~350px tall, don't add `py-16` (128px of padding alone). Use the Figma value as a guide for the right ballpark.
+- For compact UI elements (buttons, toggles, badges, icon containers under ~60px): preserve Figma's exact dimensions. Use Tailwind when it matches exactly (`h-[44px]` → `h-11`), otherwise keep the arbitrary value.
+
 - Fix obviously wrong assets directly, or ask the team lead if unsure
 ```
 
@@ -128,6 +140,31 @@ Open Chrome at 1440x900, navigate to `localhost:3000`. For each section:
    - Does the overall feel match the design intent?
 
 Fix obvious issues directly. Escalate subjective design decisions to user.
+
+---
+
+## Phase 4: Code Review
+
+After visual validation passes, read ALL component files together and review for:
+
+### 4.1 Cross-Component Consistency
+- **Naming**: `content` object keys follow the same conventions across files (e.g., all use `heading` not mix `heading`/`title`/`header`)
+- **Container pattern**: All sections use the same container (`mx-auto max-w-7xl px-6 lg:px-24`) — no one-off variations
+- **Section spacing**: Consistent `py-20` (or whatever `pageContext` specifies) across all sections
+- **Color tokens**: No hardcoded hex for colors that exist in `@theme` tokens
+
+### 4.2 Code Quality
+- **Dead code**: Remove unused imports, variables, or CSS classes
+- **Semantic HTML**: Correct use of `<section>`, `<nav>`, `<header>`, `<footer>`, `<h1>`-`<h6>` hierarchy
+- **Accessibility**: Images have meaningful `alt` text (not empty string for decorative, descriptive for content), links have labels
+- **Responsive**: No horizontal overflow on mobile — check for fixed widths that break small screens
+
+### 4.3 Refactoring Opportunities
+- **Shared patterns**: If 2+ sections use the same UI pattern (e.g., gradient button, card style), extract to a shared component only if it reduces meaningful duplication
+- **Simplification**: Flatten unnecessary wrapper divs, consolidate redundant classes
+- Do NOT over-abstract — only extract when the duplication is exact and in 3+ places
+
+Apply fixes directly. Run `npm run build` after changes to verify nothing breaks.
 
 ---
 

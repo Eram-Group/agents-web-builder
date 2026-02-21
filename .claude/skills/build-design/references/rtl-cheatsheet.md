@@ -58,3 +58,13 @@ Figma uses `-scale-y-100 rotate-180` wrappers to simulate RTL. **Remove all of t
   <ImageContent />  {/* leftmost */}
 </div>
 ```
+
+## Form Inputs
+
+- Do NOT use `dir="auto"` on inputs — when the field is empty, browsers fall back to LTR and placeholders appear on the wrong side
+- Let inputs inherit `dir="rtl"` from the page. For fields that accept LTR content (emails, URLs), use `dir="ltr"` only on the typed value display if needed
+
+## Directional Icons
+
+- Arrows, chevrons, and "forward/back" icons need `-scale-x-100` to flip for RTL (a right-pointing arrow should point left)
+- Non-directional icons (close, settings, search, plus) stay unchanged
