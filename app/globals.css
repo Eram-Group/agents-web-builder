@@ -10,6 +10,10 @@
   --color-brown-border: #efb78f;
   --color-dark: #060613;
   --color-gray-body: #45556c;
+  --color-yellow: #ffe16b;
+  --color-gray-200: #dfdfdf;
+  --color-gray-300: #c8c8c8;
+  --color-gray-500: #a1a1a1;
 }
 
 * {

@@ -47,8 +47,13 @@ From the metadata, enumerate every top-level section. For each, record:
 - Display name (human-readable)
 - Component name (PascalCase)
 - Figma node ID
+- Node type (frame vs instance)
 - Approximate height in pixels
 - Visual order (top to bottom)
+
+**Naming rule**: Figma layer names are often misleading (e.g., a layer named "Key Features" may actually be the "Why Choose Us" section). To get accurate names, cross-reference with section screenshots. Derive the display name from the **primary heading text** visible in the section, never from the Figma layer name alone.
+
+**Instance nodes**: Sections that are Figma `instance` nodes (not `frame`) appear as single leaf nodes in metadata with no visible children. Their internal structure is only revealed by `get_design_context`. Note which sections are instances — you will need `get_design_context` to assess their complexity and image count.
 
 ### 1.5 Present to User for Confirmation
 
@@ -77,7 +82,9 @@ For each confirmed section, gather detailed information.
 
 Call `get_design_context(nodeId="<section-id>")` for each section.
 
-If a section is too large, use `get_metadata` on it first to identify sub-nodes, then fetch those individually.
+**Large sections (>1500px height)**: Use `get_metadata` on the section first to identify sub-nodes. Then fetch sub-nodes individually (e.g., heading area + each card/row separately). For the manifest's `layoutNotes`, describe the overall section structure and how the sub-parts compose together.
+
+**Variant filtering**: Components with variants (e.g., "image" and "edit") return code for ALL variants with conditional rendering (`{isEdit && ...} {isImage && ...}`). Only extract data from the "image" variant — ignore the "edit" variant entirely. This dramatically reduces noise in the output.
 
 Collect from each section:
 - All `localhost:3845` image URLs
@@ -152,21 +159,30 @@ Identify from the design:
 
 These will be configured in `layout.tsx` in Phase 5.
 
-### 4.3 Layout Complexity Warnings
+### 4.3 Template / Placeholder Text Detection
+
+Check all text content for placeholder or template text that doesn't match the app's domain. Common signs:
+- Text about real estate, food delivery, or other unrelated industries in a non-matching app
+- Lorem ipsum or generic "Your Company" placeholders
+- Headings or descriptions that reference a different product category
+
+Flag any template text as a **Warning** — the build agent will reproduce it literally if not caught here. Include it in the section's `warnings` array so the build agent (or user) knows to replace it.
+
+### 4.4 Layout Complexity Warnings
 
 Flag sections that need special attention:
 - Heavy overlapping/absolute positioning
 - Interactive elements requiring `"use client"`
 - Sections >1500px height (may need sub-splitting)
 
-### 4.4 Report Issues to User
+### 4.5 Report Issues to User
 
 Present all findings to the user in chat, categorized by severity:
 - **Blocker**: Missing images, font family not available in next/font — must resolve before continuing
 - **Warning**: Complex layouts, very tall sections — added to `section.warnings` in the manifest
 - **Info**: Optimization suggestions, directionality considerations
 
-Resolve all blockers before proceeding to Phase 5. Do NOT write issues to the manifest — report them in chat only. Per-section warnings are stored in each section's `warnings` array.
+Resolve all blockers before proceeding to Phase 5. Do NOT write blockers/info to the manifest — report them in chat only. Per-section warnings (including template text) are stored in each section's `warnings` array.
 
 ---
 
@@ -262,7 +278,10 @@ Display:
 - ALWAYS use "image" variants, never "edit" variants
 - ALWAYS set up project files (layout, globals, tokens) based on design analysis before generating manifest
 - ALWAYS wait for user confirmation after presenting sections (Phase 1.5)
-- ALWAYS resolve blockers before finalizing manifest (Phase 4.4)
+- ALWAYS resolve blockers before finalizing manifest (Phase 4.5)
+- ALWAYS derive section display names from the primary heading text, never from the Figma layer name
+- When `get_design_context` returns variant-toggled code, only extract data from the "image" variant — ignore the "edit" variant entirely
+- For instance nodes, always call `get_design_context` to see internals — metadata alone shows no children
 - The manifest must be self-contained - a build agent needs ONLY the manifest + Figma node ID
 - Do NOT write any component implementation code - only placeholders
 - Do NOT start the build-design workflow - stop after manifest is generated
