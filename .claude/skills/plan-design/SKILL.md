@@ -37,31 +37,46 @@ From the metadata, enumerate top-level sections. Record: display name, PascalCas
 
 **Instance nodes**: Appear as leaf nodes in metadata with no children. Their internals are only visible via `get_design_context`.
 
-### 1.3 Get Design Context for Every Section
+### 1.3 Parallel Section Gathering
 
-For each section: `get_design_context` + `get_screenshot`. Do NOT stop to ask the user — gather everything first.
+Spawn one Task agent per section **in a single message** (all launch simultaneously). Use `subagent_type="Explore"` — agents only read Figma data, no file editing.
 
-**Figma gotchas**:
-- **Variants**: Components with "image"/"edit" variants return ALL variants with conditionals. Only extract data from the "image" variant — ignore "edit" entirely.
-- **Large sections (>1500px)**: Use `get_metadata` to split into sub-nodes, then fetch each individually.
+Each agent receives:
 
-Collect from each section: image URLs, text content, colors (hex), font weights, layout structure.
+```
+Analyze Figma section "<section-name>" (node ID: <section-node-id>).
 
-### 1.4 Review All Content for Issues
+1. Call `get_design_context(nodeId="<section-node-id>")`.
+2. Call `get_screenshot(nodeId="<section-node-id>")`.
+3. If the section is >1500px tall, use `get_metadata` to split into sub-nodes and fetch each.
+4. If design context has "image"/"edit" variants, ONLY extract from the "image" variant — ignore "edit".
 
-Analyze all design context for issues:
+Extract and return:
+- **Images**: All localhost:3845 image URLs with descriptions
+- **Text content**: All text strings (headings, body, labels, buttons)
+- **Colors**: All hex color values used
+- **Font weights**: All font weights referenced
+- **Layout**: Flex directions, grids, key spacing, positioning patterns
 
-1. **Multi-layer images**: Multiple absolutely-positioned `<img>` elements stacked in one small container = fragments that should be a single composited asset. User must flatten these in Figma.
-2. **Wrong-language content**: Text baked into images (store badges, banners) that doesn't match the project language. User must swap in Figma.
-3. **Placeholder/template text**: Generic text from unrelated industries, lorem ipsum, "Your Company" placeholders.
-4. **Layout complexity**: Heavy overlapping, interactive elements needing `"use client"`, sections >1500px.
+Check for issues:
+- **Multi-layer images**: Multiple absolutely-positioned `<img>` elements stacked in one small container = fragments needing Figma flatten. Report as BLOCKER.
+- **Wrong-language content**: Text baked into images (badges, banners) in the wrong language. Report as BLOCKER.
+- **Placeholder text**: Lorem ipsum, "Your Company", generic text from unrelated industries. Report as WARNING.
+- **Layout complexity**: Heavy absolute positioning, interactive elements needing "use client", very tall sub-sections. Report as WARNING.
 
-### 1.5 Build Token Maps
+Return all findings in a structured summary.
+```
 
-- **Colors**: Hex values with 3+ occurrences → semantic token name (e.g., `primary`, `gold`). One-off colors noted as arbitrary values.
-- **Fonts**: Family name + all weights referenced.
+### 1.4 Aggregate & Build Token Maps
 
-### 1.6 Present Comprehensive Report
+Collect all agent results, then:
+
+- **Colors**: Merge hex values across all sections. 3+ occurrences → semantic token name (e.g., `primary`, `gold`). One-off colors noted as arbitrary values.
+- **Fonts**: Family name + all weights referenced across sections.
+- **Shared images**: Same image URL appearing in multiple sections → goes to `shared/`.
+- **Issues**: Compile all per-section blockers and warnings.
+
+### 1.5 Present Comprehensive Report
 
 Present ONE report covering everything:
 
