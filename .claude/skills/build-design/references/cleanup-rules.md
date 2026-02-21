@@ -116,3 +116,60 @@ If the project uses RTL direction (check the manifest's `projectConfig.direction
 - Keep `dir="ltr"` only on elements containing content that must read left-to-right (e.g., email addresses, phone numbers, code)
 
 If the project uses LTR direction, standard Tailwind directional classes (`ml-*`, `pl-*`, etc.) are fine.
+
+## 10. Motion Patterns
+
+Add motion to bring static designs to life. Figma is inherently still — the developer owns how it animates in the browser.
+
+### Page-Load Reveals (Hero / Above-the-Fold)
+
+Use the `fadeInUp` keyframe defined in `globals.css` with staggered `animation-delay`:
+
+```jsx
+<h1 className="animate-[fadeInUp_0.6s_ease-out_both]">…</h1>
+<p  className="animate-[fadeInUp_0.6s_ease-out_0.15s_both]">…</p>
+<div className="animate-[fadeInUp_0.6s_ease-out_0.3s_both]">…</div>
+```
+
+### Scroll Reveals (Below-the-Fold Sections)
+
+Add `data-reveal` attribute to elements that should fade in on scroll. The shared `useScrollReveal` hook (in `lib/use-scroll-reveal.ts`) observes these elements and adds the `.visible` class.
+
+```jsx
+<div data-reveal>Fades in when scrolled into view</div>
+```
+
+### Stagger Children
+
+When a section has repeated items (cards, steps, features), stagger their reveal with inline `transitionDelay`:
+
+```jsx
+{items.map((item, i) => (
+  <div key={item.id} data-reveal style={{ transitionDelay: `${i * 100}ms` }}>
+    {item.content}
+  </div>
+))}
+```
+
+### Hover States
+
+| Element | Effect |
+|---------|--------|
+| Cards | `hover:-translate-y-1 hover:shadow-lg transition-all duration-200` |
+| Buttons | `hover:scale-[0.98] active:scale-95 transition-transform duration-150` |
+| Links | `transition-colors duration-150 hover:text-primary` |
+| Icons / Images | `hover:brightness-110 transition duration-200` |
+
+### Floating Elements
+
+Apply to phone mockups or decorative images:
+
+```jsx
+<img className="animate-[float_4s_ease-in-out_infinite]" … />
+```
+
+### Rules
+- Only animate `transform` and `opacity` — never animate layout properties (`width`, `height`, `margin`)
+- Durations: 150–200ms for hover, 400–800ms for reveals
+- Easing: `ease-out` for entrances, `ease-in-out` for loops
+- The `globals.css` includes a `prefers-reduced-motion` media query that disables all animations automatically

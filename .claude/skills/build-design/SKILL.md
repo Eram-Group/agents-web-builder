@@ -81,7 +81,13 @@ You are building section <order> of <total>.
 3. If direction is RTL, read `.claude/skills/build-design/references/rtl-cheatsheet.md`.
 4. **CMS Readiness:** Extract ALL text and image paths into a single `const content = { ... }` object at the top of the file. Reference via `content.heading`, `content.cards[0].title`, `content.heroImage`, etc. No text or paths hardcoded in JSX — future Sanity integration becomes a single-point swap of the `content` object.
 5. Build the component with clean semantic HTML and Tailwind.
-6. Mark your task as completed when done.
+6. **Polish pass** — Add motion per the "Bring the design to life" philosophy above and cleanup-rules.md Rule 10:
+   - Hero/above-the-fold: `fadeInUp` keyframes with staggered delays
+   - Below-the-fold sections: `data-reveal` attributes on key elements. Import `useScrollReveal` from `lib/use-scroll-reveal.ts`, attach the ref to the section wrapper, and add `"use client"` directive.
+   - Hover states on all interactive elements (cards, buttons, links)
+   - Floating animation on phone mockups / decorative images
+   - Stagger repeated items with `transitionDelay`
+7. Mark your task as completed when done.
 
 ## Design Philosophy
 You are a senior frontend engineer translating a Figma design into clean, production-ready code. Preserve the design's visual intent while writing better code than Figma generates.
@@ -98,6 +104,17 @@ You are a senior frontend engineer translating a Figma design into clean, produc
 - Build responsive behavior from scratch — Figma only shows desktop
 - Use `@theme` token classes, not hardcoded hex
 - Use `<img>` tags, not `next/image`. Replace all localhost URLs with asset paths listed above
+
+**Bring the design to life** (the "how it feels"):
+Figma is static — you own how the design animates in the browser.
+- **Page-load reveals**: Hero/above-the-fold elements use `fadeInUp` keyframes with staggered `animation-delay` (0s, 0.15s, 0.3s…)
+- **Scroll reveals**: Below-the-fold sections use `data-reveal` attributes. Import `useScrollReveal` from `lib/use-scroll-reveal.ts` and attach to the section container. This requires `"use client"`.
+- **Hover depth**: Cards lift (`hover:-translate-y-1 hover:shadow-lg`), buttons press (`hover:scale-[0.98]`), links transition color, icons brighten
+- **Floating mockups**: Phone images and decorative elements use `animate-[float_4s_ease-in-out_infinite]`
+- **Form polish**: Focus rings, input transitions, textarea character counters
+- **Stagger pattern**: Repeated items (cards, steps) get `transitionDelay: ${index * 100}ms` on their `data-reveal` elements
+- **Performance**: Only animate `transform` and `opacity`. Durations: 150–200ms hover, 400–800ms reveals
+- **Restraint**: Motion should feel natural and purposeful. If a section is already visually rich, less animation is better. One well-orchestrated reveal beats scattered micro-interactions
 
 **Spacing rules:**
 - Snap Figma's arbitrary values to the nearest Tailwind class (`pt-[9px]` → `pt-2.5`, `gap-[27px]` → `gap-7`)
@@ -163,6 +180,13 @@ After visual validation passes, read ALL component files together and review for
 - **Shared patterns**: If 2+ sections use the same UI pattern (e.g., gradient button, card style), extract to a shared component only if it reduces meaningful duplication
 - **Simplification**: Flatten unnecessary wrapper divs, consolidate redundant classes
 - Do NOT over-abstract — only extract when the duplication is exact and in 3+ places
+
+### 4.4 Motion & Interaction Consistency
+- **Reveal pattern**: All below-the-fold sections should use the same `data-reveal` + `useScrollReveal` pattern — no one-off IntersectionObserver implementations
+- **Hover timing**: All cards use the same `duration-200`, all buttons the same `duration-150` — no mixed durations for the same element type
+- **Stagger increment**: Consistent `100ms` stagger across all repeated-item sections
+- **No layout-shifting animations**: Verify no element animates `width`, `height`, `margin`, or `padding` — only `transform` and `opacity`
+- **Shared utilities**: If scroll-reveal logic is duplicated in 3+ section components, ensure they all import from `lib/use-scroll-reveal.ts` rather than inlining their own observer
 
 Apply fixes directly. Run `npm run build` after changes to verify nothing breaks.
 
