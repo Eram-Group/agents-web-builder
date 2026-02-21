@@ -1,21 +1,2 @@
 @import "tailwindcss";
-
-@theme {
-  --font-sans: var(--font-ibm-arabic), "IBM Plex Sans Arabic", sans-serif;
-  --color-primary: #036334;
-  --color-primary-light: #0a7b45;
-  --color-gold: #66512d;
-  --color-gold-dark: #63400f;
-  --color-gold-medium: #795f3a;
-  --color-brown-border: #efb78f;
-  --color-dark: #060613;
-  --color-gray-body: #45556c;
-  --color-yellow: #ffe16b;
-  --color-gray-200: #dfdfdf;
-  --color-gray-300: #c8c8c8;
-  --color-gray-500: #a1a1a1;
-}
-
-* {
-  font-family: var(--font-sans);
-}
+@source not "../.claude";

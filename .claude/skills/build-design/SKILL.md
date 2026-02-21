@@ -7,30 +7,20 @@ agent: team
 
 # Build Design
 
-Build all page sections from the design manifest at `.claude/design-manifest.json`. Each section is built in parallel by a dedicated agent. After all sections complete, visually validate the running site against the Figma design.
+Build all page sections from `.claude/design-manifest.json`. Each section is built in parallel by a dedicated agent, then visually validated against Figma.
 
-**Prerequisite**: `.claude/design-manifest.json` must exist. If it does not, instruct the user to run `/plan-design <figma-url>` first.
-
-## Prerequisites
-
-1. Read `.claude/CLAUDE.md` for workflow reference.
-2. Read `.claude/design-manifest.json` to load the full build plan.
-3. Read `.claude/skills/build-design/references/cleanup-rules.md` for Figma output transformations.
+**Prerequisite**: `.claude/design-manifest.json` must exist. If not, instruct user to run `/plan-design` first.
 
 ---
 
-## Phase 1: Load Manifest
+## Phase 1: Load & Confirm
 
-### 1.1 Read Manifest
-
-Read `.claude/design-manifest.json`. If it does not exist, instruct the user to run `/plan-design <figma-url>` first and STOP.
-
-### 1.2 Present Build Plan
+Read `.claude/design-manifest.json`. Present the build plan:
 
 ```
-Project: <projectConfig.framework>, direction: <projectConfig.direction>
+Project: <framework>, direction: <direction>
 Ready to build N sections:
-1. <ComponentName> - X images, <warnings or "no warnings">
+1. <ComponentName> — X images, <warnings or "no warnings">
 2. ...
 Proceed?
 ```
@@ -39,80 +29,70 @@ Wait for user confirmation.
 
 ---
 
-## Phase 2: Build Sections (Team)
+## Phase 2: Build (Team)
 
-### 2.1 Create Team
+### 2.1 Create Team & Tasks
 
 ```
 TeamCreate(team_name="build-sections")
 ```
 
-### 2.2 Create Tasks from Manifest
+Create one task per section. Spawn each with `subagent_type="general-purpose"` and `team_name="build-sections"`.
 
-For each section in the manifest, create a task with the description generated from its entry.
-
-### 2.3 Section Agent Task Template
+### 2.2 Agent Task Template
 
 Each agent receives this task (populated from manifest data):
 
 ```
-Build the <section.name> component.
+Build the <section.name> component at <section.componentPath>.
 
-## Context
-Read `.claude/CLAUDE.md` for workflow reference.
-Read `.claude/skills/build-design/references/cleanup-rules.md` for all cleanup transformations.
+## Design Reference
+- Figma node: <section.figmaNodeId>
+- Direction: <projectConfig.direction>
+- Layout: <section.layoutNotes>
+- Needs "use client": <section.needsClientDirective>
 
-## Project Config
-- **Framework**: <projectConfig.framework>
-- **Direction**: <projectConfig.direction>
-
-## Section Details
-- **Component file**: <section.componentPath>
-- **Figma node ID**: <section.figmaNodeId>
-- **Layout**: <section.layoutNotes>
-- **Needs "use client"**: <section.needsClientDirective>
-
-## Images Available
+## Assets
 <for each image in section.images:>
-- `<image.codePath>` - <image.type>: <image.description>
+- `<image.codePath>` — <image.type>: <image.description>
 
-## Shared Images Available
+## Shared Assets
 <for each image in manifest.sharedImages:>
 - `<image.codePath>`
 
 ## Text Content
-<section.textContent formatted as key-value pairs>
+<section.textContent as key-value pairs>
 
 ## Design Tokens
-<manifest.globalTokens.colors formatted as hex -> class name>
+<manifest.globalTokens.colors as hex → class name>
 
 ## Warnings
 <section.warnings, or "None">
 
-## Build Steps
-1. Call `get_design_context(nodeId="<section.figmaNodeId>")` to get the full design spec.
-2. If the section is too large, use `get_metadata` to split into sub-nodes and fetch each.
-3. Use the `figma:implement-design` skill for structured Figma-to-code translation.
-4. Use the `frontend-design` skill for high design quality.
-5. Apply ALL cleanup rules from `.claude/skills/build-design/references/cleanup-rules.md`.
-6. Replace all image references with the paths listed above - no localhost URLs.
-7. Use standard `<img>` tags (NOT next/image).
-8. Keep as React Server Component unless `needsClientDirective` is true.
-9. If direction is RTL, use logical CSS properties (ms-*/me-*/ps-*/pe-*/start-*/end-*).
-10. Mark your task as completed when done.
+## How to Build
+1. Call `get_design_context(nodeId="<section.figmaNodeId>")` for the design reference.
+2. Read `.claude/skills/build-design/references/cleanup-rules.md` and apply all transformations.
+3. If direction is RTL, read `.claude/skills/build-design/references/rtl-cheatsheet.md`.
+4. Build the component with clean semantic HTML and Tailwind.
+5. Mark your task as completed when done.
+
+## Design Philosophy
+You are a web design expert, not a pixel copier. Figma output is a reference for design intent — colors, typography, layout, spacing — then build the cleanest version:
+- Prefer Tailwind's standard spacing scale over Figma's arbitrary pixel values. Snap to nearest: `pt-[9px]` → `pt-2.5`, `gap-[27px]` → `gap-7`. Only use arbitrary values when no standard class fits.
+- Use flex/grid over absolute positioning where logical.
+- Use `@theme` token classes, not hardcoded hex.
+- Use `<img>` tags, not `next/image`. Replace all localhost URLs with asset paths listed above.
+- Fix obviously wrong assets (wrong language, placeholders) directly, or ask the team lead if unsure — never silently use broken assets.
+- If the section is too large for one `get_design_context` call, use `get_metadata` to split into sub-nodes.
 ```
 
-### 2.4 Spawn Agents
-
-For each task, spawn with `subagent_type="general-purpose"` and `team_name="build-sections"`.
-
-### 2.5 Monitor Progress
+### 2.3 Monitor Progress
 
 Monitor via `TaskList`. Address agent issues. When all complete, proceed to Phase 3.
 
 ---
 
-## Phase 3: Integration Check
+## Phase 3: Integrate & Validate
 
 ### 3.1 Build Check
 
@@ -120,58 +100,31 @@ Monitor via `TaskList`. Address agent issues. When all complete, proceed to Phas
 npm run build
 ```
 
-Fix TypeScript or compilation errors. If an agent's component has errors, fix directly or reassign.
+Fix compilation errors. If an agent's component has errors, fix directly.
 
-### 3.2 Dev Server
+### 3.2 Visual Validation
 
 ```bash
 npm run dev
 ```
 
-Confirm app starts and all sections render.
+Open Chrome at 1440x900, navigate to `localhost:3000`. For each section:
 
----
-
-## Phase 4: Visual Validation
-
-### 4.1 Open Chrome
-
-```
-tabs_context_mcp(createIfEmpty=true)
-tabs_create_mcp()
-resize_window(width=1440, height=900, tabId=<tab-id>)
-navigate(url="http://localhost:3000", tabId=<tab-id>)
-```
-
-### 4.2 Compare Each Section
-
-For each section (in order):
-
-1. **Chrome screenshot**: Scroll to section, capture with `computer(action="screenshot")`
+1. **Chrome screenshot**: Scroll to section, capture
 2. **Figma screenshot**: `get_screenshot(nodeId="<section.figmaNodeId>")`
-3. **Compare**: Layout, typography, colors, images, text alignment, directionality
+3. **Quality check** — not pixel-matching:
+   - Does it look polished and professional?
+   - Are key visual elements present (colors, typography, images, spacing)?
+   - Is the layout clean?
+   - Does the overall feel match the design intent?
 
-### 4.3 Report Results
-
-If discrepancies found:
-- Report each: section name, what's wrong, both screenshots
-- Do NOT silently fix - let user decide
-
-If everything matches:
-- Confirm completion with summary
+Fix obvious issues directly. Escalate subjective design decisions to user.
 
 ---
 
 ## Rules
 
-- NEVER start building without a valid manifest at `.claude/design-manifest.json`
-- NEVER call `get_design_context` on a node larger than a single section
-- ALWAYS use "image" variants over "edit" variants
-- NEVER leave `localhost` URLs in component code
-- NEVER use `next/image` - use standard `<img>` tags
-- ALWAYS use Tailwind @theme token classes instead of hardcoded hex
-- Keep components as RSC unless manifest flags `needsClientDirective: true`
-- Preserve text content exactly as it appears in Figma
-- ALWAYS present build plan to user and wait for confirmation
-- ALWAYS visually validate in Chrome against Figma
-- ALWAYS report visual discrepancies to user
+- **Quality over pixel-perfection.** Figma is a reference, not gospel. If a cleaner layout or better semantics exist — use them.
+- NEVER `get_design_context` on nodes larger than a single section
+- ALWAYS "image" variants, never "edit"
+- Preserve text content exactly as in Figma

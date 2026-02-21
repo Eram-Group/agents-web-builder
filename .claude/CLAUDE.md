@@ -37,16 +37,6 @@ All project-specific configuration (layout, fonts, colors, language, direction, 
 - In Figma, always select the "image" variant (pre-flattened), never the "edit" variant.
 - Never leave `localhost:3845` URLs in code.
 
-### Cleanup Rules
-All Figma-to-code output must be cleaned according to `.claude/skills/build-design/references/cleanup-rules.md`. Key transformations:
-- Strip `data-node-id`, `data-name`, `id="node-*"` attributes
-- Replace Figma font patterns with Tailwind font weight classes
-- Replace hex colors with `@theme` token classes
-- Replace `w-[1440px]` with responsive width classes
-- Convert absolute positioning to flex/grid where logical
-- Remove mirror hacks and meaningless wrapper divs
-- Replace localhost image URLs with local paths
-
 ## Plugins
 
 - `figma@claude-plugins-official` - Figma MCP tools (`get_design_context`, `get_metadata`, `get_screenshot`)
