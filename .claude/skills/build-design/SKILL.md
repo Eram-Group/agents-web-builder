@@ -69,22 +69,30 @@ Build the <section.name> component at <section.componentPath>.
 ## Warnings
 <section.warnings, or "None">
 
+## Page Context
+<manifest.pageContext>
+You are building section <order> of <total>.
+
 ## How to Build
 1. **Get design reference:**
    - If the manifest provides `subNodes` for this section, call `get_design_context` on each sub-node ID separately (the full section would truncate).
    - Otherwise, call `get_design_context(nodeId="<section.figmaNodeId>")`.
 2. Read `.claude/skills/build-design/references/cleanup-rules.md` and apply all transformations.
 3. If direction is RTL, read `.claude/skills/build-design/references/rtl-cheatsheet.md`.
-4. Build the component with clean semantic HTML and Tailwind.
-5. Mark your task as completed when done.
+4. **CMS Readiness:** Extract ALL text and image paths into a single `const content = { ... }` object at the top of the file. Reference via `content.heading`, `content.cards[0].title`, `content.heroImage`, etc. No text or paths hardcoded in JSX — future Sanity integration becomes a single-point swap of the `content` object.
+5. Build the component with clean semantic HTML and Tailwind.
+6. Mark your task as completed when done.
 
 ## Design Philosophy
-You are a web design expert, not a pixel copier. Figma output is a reference for design intent — colors, typography, layout, spacing — then build the cleanest version:
-- Prefer Tailwind's standard spacing scale over Figma's arbitrary pixel values. Snap to nearest: `pt-[9px]` → `pt-2.5`, `gap-[27px]` → `gap-7`. Only use arbitrary values when no standard class fits.
-- Use flex/grid over absolute positioning where logical.
-- Use `@theme` token classes, not hardcoded hex.
-- Use `<img>` tags, not `next/image`. Replace all localhost URLs with asset paths listed above.
-- Fix obviously wrong assets (wrong language, placeholders) directly, or ask the team lead if unsure — never silently use broken assets.
+Figma is a starting point, not a ceiling. You are a senior frontend engineer building a polished production site — use the design for intent (colors, typography, layout structure, content hierarchy) but improve freely:
+- Simplify or rearrange layout when it produces cleaner HTML/CSS
+- Add hover states, transitions, and micro-interactions where appropriate
+- Build responsive behavior from scratch — Figma only shows desktop
+- Snap Figma's arbitrary values to Tailwind's standard scale (`pt-[9px]` → `pt-2.5`, `gap-[27px]` → `gap-7`)
+- Use flex/grid over absolute positioning where logical
+- Use `@theme` token classes, not hardcoded hex
+- Use `<img>` tags, not `next/image`. Replace all localhost URLs with asset paths listed above
+- Fix obviously wrong assets directly, or ask the team lead if unsure
 ```
 
 ### 2.3 Monitor Progress
@@ -125,8 +133,7 @@ Fix obvious issues directly. Escalate subjective design decisions to user.
 
 ## Rules
 
-- **Quality over pixel-perfection.** Figma is a reference, not gospel. If a cleaner layout or better semantics exist — use them.
 - NEVER `get_design_context` on nodes larger than a single section
 - ALWAYS "image" variants, never "edit"
 - **Content**: Do NOT copy Figma text. Act as a professional web content writer — write original, polished content appropriate for the project's purpose and language. Use Figma only as structural reference (what type of text goes where, how many items, relative length).
-- **Placeholders**: Contact info, emails, phone numbers, links, and similar editable data must be defined in a `const` object at the top of the component — never hardcoded inline in JSX.
+- **CMS Readiness**: ALL text and image paths go in a `const content = { ... }` at the top of each component. JSX only references `content.*`. This enables a single-point swap to Sanity queries later.

@@ -95,6 +95,14 @@ WARNINGS:
 
 LAYOUT:
 - [key pattern, one line each]
+
+UI PATTERNS:
+- Section padding: [value]
+- Heading: [size + weight]
+- Subtitle: [size + weight]
+- Button: [height, radius, style]
+- Card: [radius, border, padding]
+(report what exists in this section, skip what doesn't)
 ```
 
 ### 1.4 Aggregate & Build Token Maps
@@ -106,6 +114,7 @@ Parse each agent's structured output, then:
 - **Shared images**: Compare IMAGES URLs across all agents. Same URL in 2+ sections → `shared/`.
 - **Blockers**: Collect all items from BLOCKERS sections. These gate the workflow — user must fix in Figma.
 - **Warnings**: Collect all items from WARNINGS sections, including CONTENT:-prefixed items. CONTENT: warnings are NOT shown to the user — record silently in manifest for build agents.
+- **Page context**: Merge UI PATTERNS from all agents. For each pattern type, pick the most common value and snap to Tailwind's standard scale (e.g., `py-[80px]` → `py-20`). Write a concise `pageContext` string covering: section spacing, container, heading scale, button style, card style. Store in manifest.
 
 ### 1.5 Present Comprehensive Report
 

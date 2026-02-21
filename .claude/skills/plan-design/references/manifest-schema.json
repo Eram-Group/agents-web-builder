@@ -65,6 +65,10 @@
         }
       }
     },
+    "pageContext": {
+      "type": "string",
+      "description": "Auto-detected shared UI patterns (spacing, headings, buttons, cards, container). Injected into every build agent prompt for cross-section consistency."
+    },
     "sections": {
       "type": "array",
       "items": {
