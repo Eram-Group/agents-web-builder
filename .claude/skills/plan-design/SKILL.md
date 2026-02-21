@@ -106,6 +106,11 @@ Detected: <languages>. Direction: <ltr/rtl>. Change?
 Proceed after resolving blockers?
 ```
 
+**Content issues** (template text, placeholder data, wrong-industry copy) are NOT presented to the user. Record them silently in each section's `warnings` array with a `CONTENT:` prefix (e.g., "CONTENT: Body text is real estate template — write Hajj/Umrah content"). Build agents handle these automatically.
+
+```
+```
+
 Wait for user to confirm sections, language, and resolve all blockers. Re-fetch affected sections if changes were made in Figma.
 
 ---

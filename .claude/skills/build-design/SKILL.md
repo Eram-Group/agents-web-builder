@@ -127,4 +127,5 @@ Fix obvious issues directly. Escalate subjective design decisions to user.
 - **Quality over pixel-perfection.** Figma is a reference, not gospel. If a cleaner layout or better semantics exist — use them.
 - NEVER `get_design_context` on nodes larger than a single section
 - ALWAYS "image" variants, never "edit"
-- Preserve text content exactly as in Figma
+- **Content**: Do NOT copy Figma text. Act as a professional web content writer — write original, polished content appropriate for the project's purpose and language. Use Figma only as structural reference (what type of text goes where, how many items, relative length).
+- **Placeholders**: Contact info, emails, phone numbers, links, and similar editable data must be defined in a `const` object at the top of the component — never hardcoded inline in JSX.
