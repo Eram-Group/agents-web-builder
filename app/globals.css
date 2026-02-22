@@ -1,2 +1,33 @@
 @import "tailwindcss";
 @source not "../.claude";
+
+@theme {
+  --color-primary: #036334;
+  --color-primary-dark: #106233;
+  --color-primary-mid: #52a16f;
+  --color-lime: #afc316;
+  --color-gold: #ffe16b;
+  --color-brown: #66512d;
+  --color-brown-dark: #63400f;
+  --color-brown-card: #795f3a;
+  --color-peach: #ffefda;
+  --color-peach-dark: #ffe8d1;
+  --color-card-border: #efb78f;
+  --color-dark: #060613;
+  --color-slate: #45556c;
+  --color-gray-500: #a1a1a1;
+  --color-gray-300: #c8c8c8;
+  --color-gray-200: #dfdfdf;
+  --font-sans: var(--font-sans);
+}
+
+* {
+  font-family: var(--font-sans);
+}
+
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
+}

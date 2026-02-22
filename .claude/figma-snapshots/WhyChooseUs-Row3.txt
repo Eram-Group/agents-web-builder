@@ -1,0 +1,71 @@
+const imgProperty1Iphone03Property2Image = "https://www.figma.com/api/mcp/asset/123c55a3-8386-4a52-ab00-87864b2cff1d";
+const img3 = "https://www.figma.com/api/mcp/asset/49c94d5b-7f85-4bdc-a821-8d97acaacd87";
+const imgVector = "https://www.figma.com/api/mcp/asset/873f9806-72f0-48f8-b5a0-410ed33b590c";
+
+function Component({ className }: { className?: string }) {
+  return (
+    <div className={className || ""} data-name="Component 71" data-node-id="4698:9364">
+      <div className="h-[462px] relative w-[224px]" data-name="Property 1=iphone 03, Property 2=image" data-node-id="4698:9359">
+        <img alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgProperty1Iphone03Property2Image} />
+      </div>
+    </div>
+  );
+}
+
+function Component1({ className }: { className?: string }) {
+  return (
+    <div className={className || ""} data-name="Component 75" data-node-id="4698:10183">
+      <div className="relative size-[331px]" data-name="Property 1=edit" data-node-id="4698:10182">
+        <div className="absolute flex items-center justify-center left-0 size-[331.292px] top-[-0.29px]">
+          <div className="-scale-y-100 flex-none">
+            <div className="relative size-[331.292px]" data-name="3" data-node-id="4698:10171">
+              <img alt="" className="absolute block max-w-none size-full" src={img3} />
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+--- NOTE: This sub-node returned Component75 with Property 1=edit (not "image").
+--- The parent full-section snapshot (WhyChooseUs.txt) correctly shows property1="image" for rows 1, 2, and 4.
+--- Row 3's Component75 instance (4698:10194) in the parent uses DEFAULT (edit). This is a Figma variant mismatch.
+--- Build agent MUST use the "image" variant asset URL from Row 1/2/4 for the circular background blob behind the phone.
+--- The correct "image" variant asset URL: https://www.figma.com/api/mcp/asset/d21cc19a-6f67-4c33-91cb-1b3d266946fe (from parent snapshot)
+
+export default function Frame() {
+  return (
+    <div className="relative size-full" data-node-id="4695:19076">
+      <div className="absolute h-[382px] left-[105px] overflow-clip rounded-[40px] top-0 w-[635px]" data-node-id="4695:19077">
+        <div className="absolute contents left-0 top-0" data-node-id="4695:19078">
+          <div className="absolute border-[#efb78f] border-[1.69px] border-solid bottom-0 h-[382px] left-0 rounded-[40px] w-[635px]" data-node-id="4695:19079" style={{ backgroundImage: "linear-gradient(143.02889509864275deg, rgba(254, 255, 239, 0.3) 5.2941%, rgba(255, 241, 228, 0.3) 11.366%, rgba(255, 239, 232, 0.3) 21.473%, rgba(250, 249, 247, 0.3) 50.796%)" }} />
+          <div className="absolute flex items-center justify-center left-0 size-[201.597px] top-0">
+            <div className="-rotate-90 -scale-y-100 flex-none">
+              <div className="relative size-[201.597px]" data-name="Vector" data-node-id="4695:19080">
+                <img alt="" className="absolute block max-w-none size-full" src={imgVector} />
+              </div>
+            </div>
+          </div>
+          <div className="absolute content-stretch flex flex-col gap-[var(--other\/gap\/11,0px)] items-end left-[55px] pb-[var(--other\/gap\/13,32px)] top-[106px] w-[497px]" data-name="1" data-node-id="4695:19081">
+            <div className="content-stretch flex flex-col gap-[var(--other\/gap\/5,8px)] items-end not-italic relative shrink-0 text-right w-full whitespace-pre-wrap" data-node-id="4695:19082">
+              <p className="font-['IBM_Plex_Sans_Arabic:SemiBold',sans-serif] leading-[1.5] relative shrink-0 text-[30px] text-[color:var(--color\/dark\/500,#060613)] tracking-[-0.6px] w-full" dir="auto" data-node-id="4695:19083">
+                إدارة الرحلات
+              </p>
+              <div className="font-['IBM_Plex_Sans_Arabic:Regular',sans-serif] leading-[1.4] relative shrink-0 text-[18px] text-[color:var(--color-7,#795f3a)] w-full" data-node-id="4695:19084">
+                <p className="mb-0" dir="auto">
+                  تتبع جدول رحلتك اليومي، المواعيد المهمة، والتنبيهات للفعاليات الجماعية.
+                </p>
+                <p dir="auto">. يمكنك تضييق نطاق البحث بسرعة حسب الموقع والسعر والنوع والمرافق وغيرها. اعثر على منازل تلبي احتياجاتك تمامًا باستخدام أدوات بحث سهلة الاستخدام وبديهية مصممة لتوفير وقتك وتقديم نتائج ذات صلة على الفور.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div className="absolute h-[382px] left-[750px] top-0 w-[331.292px]" data-node-id="4695:19085">
+        <Component1 className="absolute left-[27px] size-[331px] top-[50.71px]" />
+        <Component className="absolute h-[462px] left-[81.13px] top-[-50.84px] w-[224px]" />
+      </div>
+    </div>
+  );
+}

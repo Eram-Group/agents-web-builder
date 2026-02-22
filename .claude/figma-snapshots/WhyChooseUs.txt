@@ -1,0 +1,209 @@
+const imgProperty1Iphone04Property2Image = "https://www.figma.com/api/mcp/asset/b747b5aa-5c78-4cf7-87de-4ebd4c6de432";
+const imgProperty1Iphone03Property2Image = "https://www.figma.com/api/mcp/asset/7a8a04b0-677d-485d-bb02-2b0a464f2a80";
+const imgProperty1Iphone02Property2Image = "https://www.figma.com/api/mcp/asset/e006cece-5fd3-4d37-9dd8-0913e5c70dc0";
+const imgProperty1Iphone01Property2Image = "https://www.figma.com/api/mcp/asset/777153f7-29a4-4923-b03f-f07d78079cfe";
+const imgProperty1Image = "https://www.figma.com/api/mcp/asset/d21cc19a-6f67-4c33-91cb-1b3d266946fe";
+const img3 = "https://www.figma.com/api/mcp/asset/9ab5f99c-02be-42ad-a309-26cf9067de80";
+const imgVector = "https://www.figma.com/api/mcp/asset/169f5a68-98c5-4e0c-9dff-b5641275b085";
+const imgVector1 = "https://www.figma.com/api/mcp/asset/7717ae6a-ff7a-4d52-ae95-574dad2ebebd";
+const imgVector2 = "https://www.figma.com/api/mcp/asset/fba2e5de-2d52-4197-aaa9-3c17e5cbdaff";
+type ComponentProps = {
+  className?: string;
+  property1?: "iphone 01" | "iphone 02" | "iphone 03" | "iphone 04";
+  property2?: "image";
+};
+
+function Component({ className, property1 = "iphone 01", property2 = "image" }: ComponentProps) {
+  const isIphone01AndImage = property1 === "iphone 01" && property2 === "image";
+  const isIphone02AndImage = property1 === "iphone 02" && property2 === "image";
+  const isIphone03AndImage = property1 === "iphone 03" && property2 === "image";
+  return (
+    <div className={className || "h-[462px] relative w-[224px]"} id={isIphone01AndImage ? "node-4698_9356" : isIphone02AndImage ? "node-4698_9357" : isIphone03AndImage ? "node-4698_9359" : "node-4698_9362"}>
+      <img alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={isIphone01AndImage ? imgProperty1Iphone01Property2Image : isIphone02AndImage ? imgProperty1Iphone02Property2Image : isIphone03AndImage ? imgProperty1Iphone03Property2Image : imgProperty1Iphone04Property2Image} />
+    </div>
+  );
+}
+type Component1Props = {
+  className?: string;
+  property1?: "edit" | "image";
+};
+
+function Component1({ className, property1 = "edit" }: Component1Props) {
+  const isImage = property1 === "image";
+  return (
+    <div className={className || `relative ${isImage ? "size-[332px]" : "size-[331px]"}`} id={isImage ? "node-4698_10181" : "node-4698_10182"}>
+      {property1 === "edit" && (
+        <div className="absolute flex items-center justify-center left-0 size-[331.292px] top-[-0.29px]">
+          <div className="-scale-y-100 flex-none">
+            <div className="relative size-[331.292px]" data-name="3" data-node-id="4698:10171">
+              <img alt="" className="absolute block max-w-none size-full" src={img3} />
+            </div>
+          </div>
+        </div>
+      )}
+      {isImage && <img alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgProperty1Image} />}
+    </div>
+  );
+}
+
+export default function KeyFeatures() {
+  return (
+    <div className="relative size-full" data-name="Key Features" data-node-id="4695:19040">
+      <div className="absolute flex items-center justify-center right-0 size-[419px] top-[0.42px]">
+        <div className="-scale-y-100 flex-none">
+          <div className="relative size-[419px]" data-name="Vector" data-node-id="4695:19041">
+            <img alt="" className="absolute block max-w-none size-full" src={imgVector} />
+          </div>
+        </div>
+      </div>
+      <div className="absolute content-stretch flex flex-col gap-[10px] items-start not-italic right-[100px] text-center top-[80.42px] w-[1240px] whitespace-pre-wrap" data-node-id="4695:19042">
+        <p className="font-['IBM_Plex_Sans_Arabic:SemiBold',sans-serif] leading-[1.4] relative shrink-0 text-[#036334] text-[48px] w-full" dir="auto" data-node-id="4695:19043">
+          لماذا تختارنا
+        </p>
+        <p className="font-['IBM_Plex_Sans_Arabic:Regular',sans-serif] leading-[1.2] relative shrink-0 text-[#66512d] text-[25.961px] w-full" dir="auto" data-node-id="4695:19044">
+          نقدم خدمات شاملة لجعل تجربة الحج والعمرة سلسة ومليئة بالروحانية
+        </p>
+      </div>
+      <div className="absolute content-stretch flex flex-col h-[1768px] items-start justify-between left-[100px] top-[276.42px] w-[1240px]" data-node-id="4695:19045">
+        <div className="h-[382px] relative shrink-0 w-full" data-node-id="4695:19046">
+          <div className="absolute h-[382px] left-[105px] overflow-clip rounded-[40px] top-0 w-[635px]" data-node-id="4695:19047">
+            <div className="absolute contents left-0 top-0" data-node-id="4695:19048">
+              <div className="absolute border-[#efb78f] border-[1.69px] border-solid bottom-0 h-[382px] left-0 rounded-[40px] w-[635px]" data-node-id="4695:19049" style={{ backgroundImage: "linear-gradient(143.02889509864275deg, rgba(254, 255, 239, 0.3) 5.2941%, rgba(255, 241, 228, 0.3) 11.366%, rgba(255, 239, 232, 0.3) 21.473%, rgba(250, 249, 247, 0.3) 50.796%)" }} />
+              <div className="absolute flex items-center justify-center left-0 size-[201.597px] top-0">
+                <div className="-rotate-90 -scale-y-100 flex-none">
+                  <div className="relative size-[201.597px]" data-name="Vector" data-node-id="4695:19050">
+                    <img alt="" className="absolute block max-w-none size-full" src={imgVector1} />
+                  </div>
+                </div>
+              </div>
+              <div className="-translate-y-1/2 absolute content-stretch flex flex-col gap-[var(--other\/gap\/11,0px)] items-end left-[55px] pb-[var(--other\/gap\/13,32px)] top-[calc(50%-0.42px)] w-[497px]" data-name="1" data-node-id="4695:19051">
+                <div className="content-stretch flex flex-col gap-[var(--other\/gap\/5,8px)] items-end not-italic relative shrink-0 text-right w-full whitespace-pre-wrap" data-node-id="4695:19052">
+                  <p className="font-['IBM_Plex_Sans_Arabic:SemiBold',sans-serif] leading-[1.5] relative shrink-0 text-[30px] text-[color:var(--color\/dark\/500,#060613)] tracking-[-0.6px] w-full" dir="auto" data-node-id="4695:19053">
+                    البوصلة الذكية
+                  </p>
+                  <div className="font-['IBM_Plex_Sans_Arabic:Regular',sans-serif] leading-[1.4] relative shrink-0 text-[18px] text-[color:var(--color-7,#795f3a)] w-full" data-node-id="4695:19054">
+                    <p className="mb-0" dir="auto">
+                      حدد اتجاه القبلة بدقة من أي مكان في العالم باستخدام تقنية GPS المتطورة.
+                    </p>
+                    <p dir="auto">. يمكنك تضييق نطاق البحث بسرعة حسب الموقع والسعر والنوع والمرافق وغيرها. اعثر على منازل تلبي احتياجاتك تمامًا باستخدام أدوات بحث سهلة الاستخدام وبديهية مصممة لتوفير وقتك وتقديم نتائج ذات صلة على الفور.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div className="absolute h-[382px] left-[750px] top-0 w-[331.292px]" data-node-id="4695:19055">
+            <Component1 className="absolute left-[27px] size-[332px] top-[50.71px]" property1="image" />
+            <Component className="absolute inset-[-13.39%_8.04%_-7.55%_24.34%]" />
+          </div>
+        </div>
+        <div className="content-stretch flex gap-[10px] items-center px-[105px] relative shrink-0 w-full" data-node-id="4695:19062">
+          <div className="h-[382px] relative shrink-0 w-[331.292px]" data-node-id="4695:19063">
+            <Component1 className="absolute left-[27px] size-[332px] top-[50.71px]" property1="image" />
+            <Component className="absolute inset-[-15.9%_8.04%_-5.05%_24.34%]" property1="iphone 02" />
+          </div>
+          <div className="h-[382px] overflow-clip relative rounded-[40px] shrink-0 w-[635px]" data-node-id="4695:19070">
+            <div className="absolute bottom-0 flex h-[382px] items-center justify-center left-0 w-[635px]">
+              <div className="-scale-y-100 flex-none rotate-180">
+                <div className="border-[#efb78f] border-[1.69px] border-solid h-[382px] rounded-[40px] w-[635px]" data-node-id="4695:19071" style={{ backgroundImage: "linear-gradient(143.02889509864275deg, rgba(254, 255, 239, 0.3) 5.2941%, rgba(255, 241, 228, 0.3) 11.366%, rgba(255, 239, 232, 0.3) 21.473%, rgba(250, 249, 247, 0.3) 50.796%)" }} />
+              </div>
+            </div>
+            <div className="-translate-y-1/2 absolute content-stretch flex flex-col gap-[var(--other\/gap\/5,8px)] items-end not-italic right-[83px] text-right top-[calc(50%-0.42px)] w-[497px] whitespace-pre-wrap" data-node-id="4695:19072">
+              <p className="font-['IBM_Plex_Sans_Arabic:SemiBold',sans-serif] leading-[1.5] relative shrink-0 text-[30px] text-[color:var(--color\/dark\/500,#060613)] tracking-[-0.6px] w-full" dir="auto" data-node-id="4695:19073">
+                دليل الحج والعمرة
+              </p>
+              <div className="font-['IBM_Plex_Sans_Arabic:Regular',sans-serif] leading-[1.4] relative shrink-0 text-[18px] text-[color:var(--color-7,#795f3a)] w-full" data-node-id="4695:19074">
+                <p className="mb-0" dir="auto">
+                  دليل شامل يشرح جميع مناسك الحج والعمرة خطوة بخطوة مع الأدعية المأثورة.
+                </p>
+                <p dir="auto">. يمكنك تضييق نطاق البحث بسرعة حسب الموقع والسعر والنوع والمرافق وغيرها. اعثر على منازل تلبي احتياجاتك تمامًا باستخدام أدوات بحث سهلة الاستخدام وبديهية مصممة لتوفير وقتك وتقديم نتائج ذات صلة على الفور.</p>
+              </div>
+            </div>
+            <div className="absolute flex items-center justify-center right-[0.29px] size-[201.597px] top-0">
+              <div className="-scale-y-100 flex-none">
+                <div className="relative size-[201.597px]" data-name="Vector" data-node-id="4695:19075">
+                  <img alt="" className="absolute block max-w-none size-full" src={imgVector2} />
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div className="h-[382px] relative shrink-0 w-full" data-node-id="4695:19076">
+          <div className="absolute h-[382px] left-[105px] overflow-clip rounded-[40px] top-0 w-[635px]" data-node-id="4695:19077">
+            <div className="absolute contents left-0 top-0" data-node-id="4695:19078">
+              <div className="absolute border-[#efb78f] border-[1.69px] border-solid bottom-0 h-[382px] left-0 rounded-[40px] w-[635px]" data-node-id="4695:19079" style={{ backgroundImage: "linear-gradient(143.02889509864275deg, rgba(254, 255, 239, 0.3) 5.2941%, rgba(255, 241, 228, 0.3) 11.366%, rgba(255, 239, 232, 0.3) 21.473%, rgba(250, 249, 247, 0.3) 50.796%)" }} />
+              <div className="absolute flex items-center justify-center left-0 size-[201.597px] top-0">
+                <div className="-rotate-90 -scale-y-100 flex-none">
+                  <div className="relative size-[201.597px]" data-name="Vector" data-node-id="4695:19080">
+                    <img alt="" className="absolute block max-w-none size-full" src={imgVector1} />
+                  </div>
+                </div>
+              </div>
+              <div className="absolute content-stretch flex flex-col gap-[var(--other\/gap\/11,0px)] items-end left-[55px] pb-[var(--other\/gap\/13,32px)] top-[106px] w-[497px]" data-name="1" data-node-id="4695:19081">
+                <div className="content-stretch flex flex-col gap-[var(--other\/gap\/5,8px)] items-end not-italic relative shrink-0 text-right w-full whitespace-pre-wrap" data-node-id="4695:19082">
+                  <p className="font-['IBM_Plex_Sans_Arabic:SemiBold',sans-serif] leading-[1.5] relative shrink-0 text-[30px] text-[color:var(--color\/dark\/500,#060613)] tracking-[-0.6px] w-full" dir="auto" data-node-id="4695:19083">
+                    إدارة الرحلات
+                  </p>
+                  <div className="font-['IBM_Plex_Sans_Arabic:Regular',sans-serif] leading-[1.4] relative shrink-0 text-[18px] text-[color:var(--color-7,#795f3a)] w-full" data-node-id="4695:19084">
+                    <p className="mb-0" dir="auto">
+                      تتبع جدول رحلتك اليومي، المواعيد المهمة، والتنبيهات للفعاليات الجماعية.
+                    </p>
+                    <p dir="auto">. يمكنك تضييق نطاق البحث بسرعة حسب الموقع والسعر والنوع والمرافق وغيرها. اعثر على منازل تلبي احتياجاتك تمامًا باستخدام أدوات بحث سهلة الاستخدام وبديهية مصممة لتوفير وقتك وتقديم نتائج ذات صلة على الفور.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div className="absolute h-[382px] left-[750px] top-0 w-[331.292px]" data-node-id="4695:19085">
+            <Component1 className="absolute left-[27px] size-[331px] top-[50.71px]" />
+            <Component className="absolute h-[462px] left-[81.13px] top-[-50.84px] w-[224px]" property1="iphone 03" />
+          </div>
+        </div>
+        <div className="content-stretch flex gap-[10px] items-center px-[105px] relative shrink-0 w-full" data-node-id="4695:19093">
+          <div className="h-[382px] relative shrink-0 w-[331.292px]" data-node-id="4695:19094">
+            <Component1 className="absolute left-[27px] size-[332px] top-[50.71px]" property1="image" />
+            <Component className="absolute h-[462px] left-[81.13px] top-[-60.84px] w-[224px]" property1="iphone 04" />
+          </div>
+          <div className="h-[382px] overflow-clip relative rounded-[40px] shrink-0 w-[635px]" data-node-id="4695:19101">
+            <div className="absolute contents left-0 top-0" data-node-id="4695:19102">
+              <div className="absolute bottom-0 flex h-[382px] items-center justify-center left-0 w-[635px]">
+                <div className="-scale-y-100 flex-none rotate-180">
+                  <div className="border-[#efb78f] border-[1.69px] border-solid h-[382px] rounded-[40px] w-[635px]" data-node-id="4695:19103" style={{ backgroundImage: "linear-gradient(143.02889509864275deg, rgba(254, 255, 239, 0.3) 5.2941%, rgba(255, 241, 228, 0.3) 11.366%, rgba(255, 239, 232, 0.3) 21.473%, rgba(250, 249, 247, 0.3) 50.796%)" }} />
+                </div>
+              </div>
+              <div className="absolute flex items-center justify-center right-[0.29px] size-[201.597px] top-0">
+                <div className="-scale-y-100 flex-none">
+                  <div className="relative size-[201.597px]" data-name="Vector" data-node-id="4695:19104">
+                    <img alt="" className="absolute block max-w-none size-full" src={imgVector2} />
+                  </div>
+                </div>
+              </div>
+              <div className="absolute content-stretch flex flex-col gap-[var(--other\/gap\/11,0px)] items-end left-[55px] pb-[var(--other\/gap\/13,32px)] top-[106px] w-[497px]" data-name="1" data-node-id="4695:19105">
+                <div className="content-stretch flex flex-col gap-[var(--other\/gap\/5,8px)] items-end not-italic relative shrink-0 text-right w-full whitespace-pre-wrap" data-node-id="4695:19106">
+                  <p className="font-['IBM_Plex_Sans_Arabic:SemiBold',sans-serif] leading-[1.5] relative shrink-0 text-[30px] text-[color:var(--color\/dark\/500,#060613)] tracking-[-0.6px] w-full" dir="auto" data-node-id="4695:19107">{`الخدمات `}</p>
+                  <div className="font-['IBM_Plex_Sans_Arabic:Regular',sans-serif] leading-[1.4] relative shrink-0 text-[18px] text-[color:var(--color-7,#795f3a)] w-full" data-node-id="4695:19108">
+                    <p className="mb-0" dir="auto">
+                      معلومات شاملة عن وسائل النقل المتاحة، المواعيد، والمسارات بين المواقع المقدسة.
+                    </p>
+                    <p dir="auto">. يمكنك تضييق نطاق البحث بسرعة حسب الموقع والسعر والنوع والمرافق وغيرها. اعثر على منازل تلبي احتياجاتك تمامًا باستخدام أدوات بحث سهلة الاستخدام وبديهية مصممة لتوفير وقتك وتقديم نتائج ذات صلة على الفور.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+--- METADATA (node 4695:19040, 1440x2154px) ---
+<frame id="4695:19040" name="Key Features" x="0" y="2476.419921875" width="1440" height="2154">
+  <vector id="4695:19041" name="Vector" x="1021" y="419.419921875" width="419" height="419" />
+  <frame id="4695:19042" name="Frame 2147227028" x="100" y="80.419921875" width="1240" height="108" />
+  <frame id="4695:19045" name="Frame 2147227058" x="100" y="276.419921875" width="1240" height="1768">
+    <frame id="4695:19046" name="Row 1 - البوصلة الذكية" x="0" y="0" width="1240" height="382" />
+    <frame id="4695:19062" name="Row 2 - دليل الحج والعمرة" x="0" y="462" width="1240" height="382" />
+    <frame id="4695:19076" name="Row 3 - إدارة الرحلات" x="0" y="924" width="1240" height="382" />
+    <frame id="4695:19093" name="Row 4 - الخدمات" x="0" y="1386" width="1240" height="382" />
+  </frame>
+</frame>

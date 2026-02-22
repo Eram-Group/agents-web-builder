@@ -1,0 +1,123 @@
+const imgImage122 = "https://www.figma.com/api/mcp/asset/b464ba81-857f-4a90-891b-8a6e35faf5ad";
+const imgImage120 = "https://www.figma.com/api/mcp/asset/183c3948-4a02-4c69-8fda-5162cbd8011d";
+const imgAppStore = "https://www.figma.com/api/mcp/asset/b0f7143d-a7c1-4808-a9cf-2466c0df03bd";
+const imgGooglePlayStore = "https://www.figma.com/api/mcp/asset/322214aa-9b9e-40f8-9ecb-477521702eb3";
+const imgIcon = "https://www.figma.com/api/mcp/asset/cb544393-39a6-4ce4-b696-c4a133aec7cd";
+const imgIcon1 = "https://www.figma.com/api/mcp/asset/19cd48b7-361b-4fe8-b0ea-c083904b8745";
+const imgRegular = "https://www.figma.com/api/mcp/asset/295f6800-395e-4408-99a0-f13ad6ff6f84";
+const imgBackground = "https://www.figma.com/api/mcp/asset/db222bd0-6412-4c08-b19b-8febc96816c6";
+const imgLogo = "https://www.figma.com/api/mcp/asset/4b0981a4-9811-456c-ab14-ba9e4191433c";
+const imgEllipse1246 = "https://www.figma.com/api/mcp/asset/c7a94741-b670-4bc9-830e-e6733ee6f0fe";
+const imgUnion = "https://www.figma.com/api/mcp/asset/08e8f55f-f675-481d-8f6a-e732df517a27";
+
+function Component({ className }: { className?: string }) {
+  return (
+    <div className={className || ""} data-name="Component 73" data-node-id="4698:9770">
+      <div className="h-[498px] relative w-[1440px]" data-name="Property 1=image" data-node-id="4698:9768">
+        <div className="absolute h-[498px] left-0 top-0 w-[1440px]" data-name="Download The App Now!" data-node-id="4698:9580">
+          <div className="absolute h-[500px] overflow-clip right-0 top-[-0.32px] w-[1440px]" data-name="Download App" data-node-id="4698:9581">
+            <div className="-translate-x-1/2 -translate-y-1/2 absolute h-[500px] left-1/2 top-[calc(50%+0.32px)] w-[1440px]" data-name="image 122" data-node-id="4698:10068">
+              <img alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImage122} />
+            </div>
+            <div className="-translate-y-1/2 absolute content-stretch flex flex-col items-end right-[213px] top-[calc(50%+157.5px)]" data-name="Text" data-node-id="4698:9637">
+              <div className="content-stretch flex gap-[var(--other\/gap\/9,16px)] items-center justify-end relative shrink-0" data-name="Quick Action" data-node-id="4698:9638">
+                <div className="h-[56px] relative shrink-0 w-[189px]" data-name="App Store" data-node-id="4698:9639">
+                  <img alt="" className="absolute block max-w-none size-full" src={imgAppStore} />
+                </div>
+                <div className="h-[56px] relative shrink-0 w-[189px]" data-name="Google Play Store" data-node-id="4698:9648">
+                  <img alt="" className="absolute block max-w-none size-full" src={imgGooglePlayStore} />
+                </div>
+              </div>
+            </div>
+            <div className="absolute content-stretch flex flex-col gap-[30px] items-end right-[457px] top-[80.16px]" data-node-id="4698:9664">
+              <div className="content-stretch flex gap-[10px] items-center relative shrink-0" data-node-id="4698:9665">
+                <div className="content-stretch flex flex-col font-['IBM_Plex_Sans_Arabic:Medium',sans-serif] items-end not-italic relative shrink-0 text-right whitespace-pre-wrap" data-node-id="4698:9666">
+                  <p className="leading-[28px] relative shrink-0 text-[14px] text-[color:var(--color-4,#036334)] tracking-[-0.4395px] w-full" dir="auto" data-node-id="4698:9667">
+                    رقم التليفون
+                  </p>
+                  <p className="leading-[1.5] relative shrink-0 text-[18px] text-[color:var(--color\/dark\/500,#060613)] tracking-[-0.36px] w-full" data-node-id="4698:9668">
+                    (316) 555-0116
+                  </p>
+                </div>
+                <div className="relative shrink-0 size-[20px]" data-name="Icon" data-node-id="4698:9669">
+                  <img alt="" className="absolute block max-w-none size-full" src={imgIcon} />
+                </div>
+              </div>
+              <div className="content-stretch flex gap-[10px] items-center relative shrink-0" data-node-id="4698:9671">
+                <div className="content-stretch flex flex-col font-['IBM_Plex_Sans_Arabic:Medium',sans-serif] items-end not-italic relative shrink-0 text-right" data-node-id="4698:9672">
+                  <p className="leading-[28px] relative shrink-0 text-[14px] text-[color:var(--color-4,#036334)] tracking-[-0.4395px]" dir="auto" data-node-id="4698:9673">
+                    عنوان البريد الإلكتروني
+                  </p>
+                  <p className="leading-[1.5] relative shrink-0 text-[18px] text-[color:var(--color\/dark\/500,#060613)] tracking-[-0.36px]" data-node-id="4698:9674">
+                    info@ajanta.com
+                  </p>
+                </div>
+                <div className="relative shrink-0 size-[20px]" data-name="Icon" data-node-id="4698:9675">
+                  <img alt="" className="absolute block max-w-none size-full" src={imgIcon1} />
+                </div>
+              </div>
+              <div className="content-stretch flex gap-[10px] items-center relative shrink-0" data-node-id="4698:9678">
+                <div className="content-stretch flex flex-col font-['IBM_Plex_Sans_Arabic:Medium',sans-serif] items-end not-italic relative shrink-0 text-right whitespace-pre-wrap" data-node-id="4698:9679">
+                  <p className="leading-[28px] relative shrink-0 text-[14px] text-[color:var(--color-4,#036334)] tracking-[-0.4395px] w-full" dir="auto" data-node-id="4698:9680">
+                    واتس اب
+                  </p>
+                  <p className="leading-[1.5] relative shrink-0 text-[18px] text-[color:var(--color\/dark\/500,#060613)] tracking-[-0.36px] w-full" data-node-id="4698:9681">
+                    (316) 555-0116
+                  </p>
+                </div>
+                <div className="relative shrink-0 size-[20px]" data-name="Icon" data-node-id="4698:9682">
+                  <div className="absolute inset-[-1.17%_1.1%_1.17%_-1.1%]" data-name="regular" data-node-id="4698:9683">
+                    <div className="absolute inset-[-0.14%_0]">
+                      <img alt="" className="block max-w-none size-full" src={imgRegular} />
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div className="absolute content-stretch flex flex-col gap-[16px] h-[168px] items-start not-italic right-[227px] text-right top-[81.16px] w-[268px] whitespace-pre-wrap" data-name="Container" data-node-id="4698:9686">
+              <p className="font-['IBM_Plex_Sans_Arabic:Medium',sans-serif] leading-[28px] relative shrink-0 text-[18px] text-[color:var(--color-4,#036334)] tracking-[-0.4395px] w-full" dir="auto" data-node-id="4698:9687">
+                روابط سريعة
+              </p>
+              <div className="content-stretch flex flex-col font-['IBM_Plex_Sans_Arabic:Regular',sans-serif] gap-[8px] items-start leading-[24px] relative shrink-0 text-[#060613] text-[16px] tracking-[-0.3125px] w-full" data-name="List" data-node-id="4698:9688">
+                <p className="relative shrink-0 w-full" dir="auto" data-node-id="4698:9689">
+                  باقات الحج والعمرة
+                </p>
+                <p className="relative shrink-0 w-full" dir="auto" data-node-id="4698:9690">
+                  باقات العمرة
+                </p>
+                <p className="relative shrink-0 w-full" dir="auto" data-node-id="4698:9691">
+                  الرحلات الجماعية
+                </p>
+                <p className="relative shrink-0 w-full" dir="auto" data-node-id="4698:9692">
+                  دليل السفر
+                </p>
+              </div>
+            </div>
+            <div className="absolute h-[66.945px] left-[1273.22px] top-[94.82px] w-[66.78px]" data-name="Component 70" data-node-id="4698:9693">
+              <div className="-translate-x-1/2 -translate-y-1/2 absolute left-1/2 size-[66.779px] top-[calc(50%-0.08px)]" data-name="background" data-node-id="I4698:9693;21:42141">
+                <img alt="" className="absolute block max-w-none size-full" src={imgBackground} />
+              </div>
+              <img alt="" className="absolute block max-w-none size-full" src={imgLogo} />
+              <div className="absolute inset-[21.94%_19.89%_19.3%_20.42%]" data-node-id="I4698:9693;21:42448">
+                <img alt="" className="absolute block max-w-none size-full" src={imgEllipse1246} />
+              </div>
+              <div className="absolute h-[35.184px] left-[16.62px] top-[18.87px] w-[33.735px]" data-name="Union" data-node-id="I4698:9693;21:42393">
+                <img alt="" className="absolute block max-w-none size-full" src={imgUnion} />
+              </div>
+            </div>
+          </div>
+          <div className="absolute h-[513px] left-[121px] top-[-15.42px] w-[538px]" data-name="image 120" data-node-id="4698:9772">
+            <img alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImage120} />
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+export default function Component1() {
+  return <Component className="relative size-full" />;
+}
+
+--- SCREENSHOT ---
+[Screenshot of Partners CTA section showing: warm golden gradient background with Islamic geometric pattern, two iPhone mockups on the left showing app screens, contact info in the center (phone, email, WhatsApp), quick links on the right, App Store and Google Play badges at bottom right, and a circular logo in the top right corner]

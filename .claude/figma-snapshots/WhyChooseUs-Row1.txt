@@ -1,0 +1,59 @@
+const imgProperty1Iphone01Property2Image = "https://www.figma.com/api/mcp/asset/9fce5c54-cb21-4984-a250-bd6fab13f7bd";
+const imgProperty1Image = "https://www.figma.com/api/mcp/asset/284b4b1d-f873-4587-9b69-15deded4a4d0";
+const imgVector = "https://www.figma.com/api/mcp/asset/fc086d67-dfff-4443-bd91-ebcc52276911";
+
+function Component({ className }: { className?: string }) {
+  return (
+    <div className={className || ""} data-name="Component 71" data-node-id="4698:9364">
+      <div className="h-[462px] relative w-[224px]" data-name="Property 1=iphone 01, Property 2=image" data-node-id="4698:9356">
+        <img alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgProperty1Iphone01Property2Image} />
+      </div>
+    </div>
+  );
+}
+
+function Component1({ className }: { className?: string }) {
+  return (
+    <div className={className || ""} data-name="Component 75" data-node-id="4698:10183">
+      <div className="relative size-[332px]" data-name="Property 1=image" data-node-id="4698:10181">
+        <img alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgProperty1Image} />
+      </div>
+    </div>
+  );
+}
+
+export default function Frame() {
+  return (
+    <div className="relative size-full" data-node-id="4695:19046">
+      <div className="absolute h-[382px] left-[105px] overflow-clip rounded-[40px] top-0 w-[635px]" data-node-id="4695:19047">
+        <div className="absolute contents left-0 top-0" data-node-id="4695:19048">
+          <div className="absolute border-[#efb78f] border-[1.69px] border-solid bottom-0 h-[382px] left-0 rounded-[40px] w-[635px]" data-node-id="4695:19049" style={{ backgroundImage: "linear-gradient(143.02889509864275deg, rgba(254, 255, 239, 0.3) 5.2941%, rgba(255, 241, 228, 0.3) 11.366%, rgba(255, 239, 232, 0.3) 21.473%, rgba(250, 249, 247, 0.3) 50.796%)" }} />
+          <div className="absolute flex items-center justify-center left-0 size-[201.597px] top-0">
+            <div className="-rotate-90 -scale-y-100 flex-none">
+              <div className="relative size-[201.597px]" data-name="Vector" data-node-id="4695:19050">
+                <img alt="" className="absolute block max-w-none size-full" src={imgVector} />
+              </div>
+            </div>
+          </div>
+          <div className="-translate-y-1/2 absolute content-stretch flex flex-col gap-[var(--other\/gap\/11,0px)] items-end left-[55px] pb-[var(--other\/gap\/13,32px)] top-[calc(50%-0.42px)] w-[497px]" data-name="1" data-node-id="4695:19051">
+            <div className="content-stretch flex flex-col gap-[var(--other\/gap\/5,8px)] items-end not-italic relative shrink-0 text-right w-full whitespace-pre-wrap" data-node-id="4695:19052">
+              <p className="font-['IBM_Plex_Sans_Arabic:SemiBold',sans-serif] leading-[1.5] relative shrink-0 text-[30px] text-[color:var(--color\/dark\/500,#060613)] tracking-[-0.6px] w-full" dir="auto" data-node-id="4695:19053">
+                البوصلة الذكية
+              </p>
+              <div className="font-['IBM_Plex_Sans_Arabic:Regular',sans-serif] leading-[1.4] relative shrink-0 text-[18px] text-[color:var(--color-7,#795f3a)] w-full" data-node-id="4695:19054">
+                <p className="mb-0" dir="auto">
+                  حدد اتجاه القبلة بدقة من أي مكان في العالم باستخدام تقنية GPS المتطورة.
+                </p>
+                <p dir="auto">. يمكنك تضييق نطاق البحث بسرعة حسب الموقع والسعر والنوع والمرافق وغيرها. اعثر على منازل تلبي احتياجاتك تمامًا باستخدام أدوات بحث سهلة الاستخدام وبديهية مصممة لتوفير وقتك وتقديم نتائج ذات صلة على الفور.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div className="absolute h-[382px] left-[750px] top-0 w-[331.292px]" data-node-id="4695:19055">
+        <Component1 className="absolute left-[27px] size-[332px] top-[50.71px]" />
+        <Component className="absolute inset-[-13.39%_8.04%_-7.55%_24.34%]" />
+      </div>
+    </div>
+  );
+}
