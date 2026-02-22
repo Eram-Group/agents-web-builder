@@ -37,9 +37,10 @@ All project-specific configuration (layout, fonts, colors, language, direction, 
 - Naming: kebab-case, descriptive (`hero-bg.png`, not `image108.png`).
 - In Figma, always select the "image" variant (pre-flattened), never the "edit" variant.
 - Never leave `localhost:3845` URLs in code.
+- Images are downloaded by build agents at build time, not during plan-design. The manifest records Figma asset URLs + target codePaths.
 
 ### Figma Snapshots
-- `/plan-design` caches raw `get_design_context` output in `.claude/figma-snapshots/`.
+- `/plan-design` agents cache raw `get_design_context` output in `.claude/figma-snapshots/` during their analysis pass (no separate caching step).
 - `/build-design` agents read these files instead of calling the Figma API.
 - Regenerated each time `/plan-design` runs.
 

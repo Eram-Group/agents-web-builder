@@ -26,6 +26,8 @@ Ready to build N sections:
 Proceed?
 ```
 
+If `generatedAt` is older than 24 hours, add: "Warning: Manifest is >24h old. Figma asset URLs may have expired. Consider re-running /plan-design if image downloads fail."
+
 Wait for user confirmation.
 
 ---
@@ -56,11 +58,11 @@ Build the <section.name> component at <section.componentPath>.
 
 ## Assets
 <for each image in section.images:>
-- `<image.codePath>` — <image.type>: <image.description>
+- `<image.codePath>` | download: <image.figmaAssetUrl> — <image.type>: <image.description>
 
 ## Shared Assets
 <for each image in manifest.sharedImages:>
-- `<image.codePath>`
+- `<image.codePath>` | download: <image.figmaAssetUrl>
 
 ## Design Tokens
 <manifest.globalTokens.colors as hex → class name>
@@ -83,13 +85,17 @@ You are building section <order> of <total>.
 1. Read the cached design context from `<section.figmaSnapshotPath>`.
    If subNodes exist, read each sub-node snapshot file.
    Only call `get_design_context` as fallback if no snapshot exists.
-2. Read `.claude/skills/build-design/references/cleanup-rules.md` and apply all 11 rules.
-3. If direction is RTL, read `.claude/skills/build-design/references/rtl-cheatsheet.md`.
-4. Define ALL text and image paths in `const content = { ... }` at the top. No text or paths inline in JSX.
-5. Build the component with clean semantic HTML and Tailwind.
+2. Download section images: for each image in the Assets list above, download `figmaAssetUrl` → `codePath` using curl.
+   - For shared images: check if the file already exists before downloading (another agent may have already downloaded it).
+   - Verify each file exists and is non-zero. Check file type vs extension with `file <path>`, rename mismatches.
+   - If a download fails (expired URL or 403), call `get_design_context` to get fresh URLs and retry.
+3. Read `.claude/skills/build-design/references/cleanup-rules.md` and apply all 11 rules.
+4. If direction is RTL, read `.claude/skills/build-design/references/rtl-cheatsheet.md`.
+5. Define ALL text and image paths in `const content = { ... }` at the top. No text or paths inline in JSX.
+6. Build the component with clean semantic HTML and Tailwind.
    Preserve the design's visual hierarchy, proportions, and alignment from Figma.
-6. Fix obviously wrong assets directly, or ask the team lead if unsure.
-7. Mark your task as completed when done.
+7. Fix obviously wrong assets directly, or ask the team lead if unsure.
+8. Mark your task as completed when done.
 ```
 
 ### 2.3 Monitor Progress

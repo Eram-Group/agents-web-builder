@@ -11,7 +11,7 @@ compatibility: Claude Code. Requires Figma MCP server.
 Analyze a Figma page, set up the project, organize assets, and produce `.claude/design-manifest.json` — the handoff artifact for `/build-design`.
 
 **Input**: `$ARGUMENTS` — Figma URL or raw node ID.
-**Output**: Configured project + organized images + design manifest.
+**Output**: Configured project + design manifest (images downloaded later by build agents).
 
 ---
 
@@ -36,21 +36,25 @@ From the metadata, enumerate top-level sections. Record: display name, PascalCas
 
 **Instance nodes**: Appear as leaf nodes in metadata with no children. Their internals are only visible via `get_design_context`.
 
-### 1.3 Parallel Section Gathering
+### 1.3 Parallel Section Gathering & Snapshot Caching
 
-Batch sections into 2-4 Task agents **launched in a single message**. Use `subagent_type="Explore"`.
+Batch sections into 2-3 Task agents **launched in a single message**. Use `subagent_type="general-purpose"`.
 
 Batch sections across agents as you see fit — balance parallelism with prompt size.
 
 Each agent receives (common instructions once, then list of sections):
 
 ```
-Analyze these Figma sections. Only analyze the "image" variant code path.
+Analyze these Figma sections and cache their design context. Only analyze the "image" variant code path.
 
 **Steps (per section):**
 1. Call `get_design_context(nodeId="<node-id>", fileKey="<file-key>")`.
-2. If the section is >1500px tall, use `get_metadata` to split into sub-nodes and fetch each via `get_design_context`. Record the sub-node IDs in NOTES.
+   Write the FULL raw output to `.claude/figma-snapshots/<ComponentName>.txt`.
+2. If the section is >1500px tall, use `get_metadata` to split into sub-nodes and fetch each via `get_design_context`.
+   Write each sub-node output to `.claude/figma-snapshots/<ComponentName>-<subNodeLabel>.txt`.
+   Record the sub-node IDs in NOTES.
 3. If design context has "edit"/"image" variant branching, ONLY analyze the "image" path.
+4. Analyze the output using the issue detection rules below.
 
 **Issue detection (per section):**
 
@@ -65,14 +69,14 @@ Analyze these Figma sections. Only analyze the "image" variant code path.
 5. **Layout notes:** Interactive elements needing "use client", complex patterns → WARNING.
 
 **Sections to analyze:**
-1. "<section-name-A>" (node: <node-id-A>)
-2. "<section-name-B>" (node: <node-id-B>)
+1. "<section-name-A>" — ComponentName: <ComponentName-A>, node: <node-id-A>
+2. "<section-name-B>" — ComponentName: <ComponentName-B>, node: <node-id-B>
 
 **Return in EXACTLY this format (repeat per section with header):**
 
 === <section-name> ===
 IMAGES:
-- [url] | [description] | [dimensions if known]
+- [figma-asset-url] | [intended-filename] | [description] | [dimensions if known]
 
 COLORS (from "image" variant only):
 - [hex] | [usage]
@@ -87,6 +91,7 @@ ISSUES:
 (or "None")
 
 NOTES:
+- Snapshot files written: [list of paths]
 - Sub-node IDs (if section >1500px): [list]
 - Needs "use client": [yes/no, why]
 - Shared asset references: [any refs to shared images]
@@ -102,12 +107,7 @@ Parse each agent's structured output:
 - **Fonts**: Union all family + weight + size combinations.
 - **Shared images**: Same URL in 2+ agents → `shared/`.
 - **Issues**: Split by prefix — `BLOCKER:` gates workflow, `WARNING:` stored in manifest, `CONTENT:` stored in `contentNotes[]` (not shown to user).
-
-### 1.4a Cache Figma Snapshots
-
-Call `get_design_context(fileKey="<file-key>")` for each section and write raw output to `.claude/figma-snapshots/<ComponentName>.txt`. For sections with sub-nodes (identified in agent NOTES), also save `<ComponentName>-<subNodeId>.txt`. Record paths in manifest `figmaSnapshotPath`.
-
-Derive `pageContext` from the first 2 snapshots: section spacing, container width, heading scale, button style, card style. Snap to Tailwind scale. Include `projectPurpose`.
+- **Page context**: Derive `pageContext` from the first 2 snapshot files (now cached at `.claude/figma-snapshots/`): section spacing, container width, heading scale, button style, card style. Snap to Tailwind scale. Include `projectPurpose`.
 
 ### 1.5 Present Comprehensive Report
 
@@ -147,17 +147,18 @@ Wait for user to confirm sections, language, and resolve blockers. Re-fetch affe
 
 ## Phase 2: Setup
 
-### 2.1 Download Images
+### 2.1 Prepare Image Directories & Record URLs
 
-Organize into `public/images/<section-kebab>/` per section, `public/images/shared/` for cross-section images.
+Create empty directory structure:
+- `public/images/<section-kebab>/` for each section
+- `public/images/shared/` for cross-section images
 
-Download all images efficiently (parallel recommended). Do NOT spawn sub-agents for downloads.
+Do NOT download images. Instead, for each image identified during Phase 1.3:
+1. Assign a `codePath` (e.g., `/images/hero/hero-bg.png`) following kebab-case naming
+2. Record the original Figma asset URL as `figmaAssetUrl`
+3. Both fields are written into the manifest (Phase 2.3)
 
-**Post-download validation:**
-1. Verify each file exists and is non-zero
-2. Check actual file type vs extension using `file <path>` — rename mismatches
-3. Update manifest image paths to reflect any renames
-4. Log: "Downloaded N images. Renamed X files with mismatched extensions."
+Build agents will download their own images using these URLs.
 
 ### 2.2 Create Project Files
 
@@ -175,13 +176,15 @@ Download all images efficiently (parallel recommended). Do NOT spawn sub-agents 
 
 Create `.claude/design-manifest.json` per `references/manifest-schema.json`.
 
+Ensure each image entry in `sections[].images` and `sharedImages` includes both `codePath` and `figmaAssetUrl`.
+
 ### 2.4 Verify & Summarize
 
 ```bash
 npm run dev
 ```
 
-Present: section count, image count, token count, warnings, and: "Manifest ready. Run `/build-design` to start."
+Present: section count, image URLs mapped (N total), token count, warnings, and: "Manifest ready. Run `/build-design` to start."
 
 ---
 

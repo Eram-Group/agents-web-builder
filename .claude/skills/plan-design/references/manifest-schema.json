@@ -53,9 +53,10 @@
       "type": "array",
       "items": {
         "type": "object",
-        "required": ["codePath"],
+        "required": ["codePath", "figmaAssetUrl"],
         "properties": {
           "codePath": { "type": "string", "description": "Path for <img src>." },
+          "figmaAssetUrl": { "type": "string", "description": "Figma MCP asset URL. Build agents download this to codePath." },
           "description": { "type": "string" }
         }
       }
@@ -83,9 +84,10 @@
             "type": "array",
             "items": {
               "type": "object",
-              "required": ["codePath"],
+              "required": ["codePath", "figmaAssetUrl"],
               "properties": {
                 "codePath": { "type": "string", "description": "Path for <img src>." },
+                "figmaAssetUrl": { "type": "string", "description": "Figma MCP asset URL. Build agents download this to codePath." },
                 "type": {
                   "type": "string",
                   "enum": ["background", "photo", "icon", "badge", "decorative", "mockup"]
