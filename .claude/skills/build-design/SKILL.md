@@ -19,14 +19,14 @@ Build all page sections from `.claude/design-manifest.json`. Each section is bui
 Read `.claude/design-manifest.json`. Present the build plan:
 
 ```
-Project: <framework>, direction: <direction>
+Project: <framework>, locales: ar, en (default: <defaultLocale>)
 Ready to build N sections:
 1. <ComponentName> — X images, <warnings or "no warnings">
 2. ...
 Proceed?
 ```
 
-If `generatedAt` is older than 24 hours, add: "Warning: Manifest is >24h old. Figma asset URLs may have expired. Consider re-running /plan-design if image downloads fail."
+If `generatedAt` is older than 24 hours, add: "Manifest is >24h old. Project state may be stale. Consider re-running /plan-design."
 
 Wait for user confirmation.
 
@@ -52,17 +52,22 @@ Build the <section.name> component at <section.componentPath>.
 ## Design Reference
 - Figma file key: <figmaSource.fileKey>
 - Figma node: <section.figmaNodeId>
-- Direction: <projectConfig.direction>
+- Locales: ar, en (default: <projectConfig.defaultLocale>)
 - Notes: <section.notes>
 - Needs "use client": <section.needsClientDirective>
 
 ## Assets
 <for each image in section.images:>
-- `<image.codePath>` | download: <image.figmaAssetUrl> — <image.type>: <image.description>
+- `<image.codePath>` — <image.type>: <image.description>
 
 ## Shared Assets
 <for each image in manifest.sharedImages:>
-- `<image.codePath>` | download: <image.figmaAssetUrl>
+- `<image.codePath>`
+
+## Shared Components
+<for each in manifest.sharedComponents:>
+- `<componentPath>` — <description>
+Import these. Do not recreate them.
 
 ## Design Tokens
 <manifest.globalTokens.colors as hex → class name>
@@ -72,6 +77,8 @@ Build the <section.name> component at <section.componentPath>.
 - <note>
 Write original, polished content for a <pageContext.projectPurpose>.
 Do NOT copy Figma text. Use Figma only for structure (element count, type, length).
+Write content in BOTH Arabic and English.
+Arabic: formal Modern Standard Arabic. English: natural professional marketing copy — NOT a literal translation.
 
 ## Build Warnings
 <for each item in section.warnings (non-CONTENT):>
@@ -81,21 +88,35 @@ Do NOT copy Figma text. Use Figma only for structure (element count, type, lengt
 <manifest.pageContext>
 You are building section <order> of <total>.
 
+## Design Judgment
+Your goal is a correct product, not a faithful copy. The design is your reference, not your spec.
+- If a directional element points wrong for the page direction, fix it.
+- When told "don't use asset X" — keep the visual design, only replace the broken part.
+- After any modification, verify it didn't break something adjacent.
+
 ## How to Build
-1. Read the cached design context from `<section.figmaSnapshotPath>`.
-   If subNodes exist, read each sub-node snapshot file.
-   Only call `get_design_context` as fallback if no snapshot exists.
-2. Download section images: for each image in the Assets list above, download `figmaAssetUrl` → `codePath` using curl.
-   - For shared images: check if the file already exists before downloading (another agent may have already downloaded it).
-   - Verify each file exists and is non-zero. Check file type vs extension with `file <path>`, rename mismatches.
-   - If a download fails (expired URL or 403), call `get_design_context` to get fresh URLs and retry.
-3. Read `.claude/skills/build-design/references/cleanup-rules.md` and apply all 11 rules.
-4. If direction is RTL, read `.claude/skills/build-design/references/rtl-cheatsheet.md`.
-5. Define ALL text and image paths in `const content = { ... }` at the top. No text or paths inline in JSX.
-6. Build the component with clean semantic HTML and Tailwind.
-   Preserve the design's visual hierarchy, proportions, and alignment from Figma.
-7. Fix obviously wrong assets directly, or ask the team lead if unsure.
-8. Mark your task as completed when done.
+1. Plan first. Read snapshot, notes, warnings. Before writing code, outline:
+   layout strategy, design corrections needed, SVG viewBox checks.
+2. Read the cached design context from `<section.figmaSnapshotPath>`.
+   If subNodes exist, read each sub-node snapshot. Only call `get_design_context` as fallback.
+3. Verify your section images exist at the paths in Assets. If missing, tell team lead.
+4. Read `.claude/skills/build-design/references/cleanup-rules.md`.
+5. Read `.claude/skills/build-design/references/rtl-cheatsheet.md` (ALWAYS — both directions are active).
+6. Write translations for this section:
+   - `messages/ar/<ComponentName>.json` — Arabic content
+   - `messages/en/<ComponentName>.json` — English content
+   Key structure: flat keys (no namespace wrapper — filename IS the namespace).
+   Read existing file first if it exists, then write. Arabic: formal MSA. English: natural professional copy.
+7. Build the component using `getTranslations('<ComponentName>')` for server components
+   or `useTranslations('<ComponentName>')` for client components.
+   Image paths go directly in JSX (not translated).
+   Use ONLY logical CSS properties (ms-*, me-*, ps-*, pe-*, start-*, end-*, text-start, text-end).
+   Never use physical directional classes (ml-*, mr-*, pl-*, pr-*, left-*, right-*, text-left, text-right).
+   Directional icons (arrows, chevrons): use `rtl:-scale-x-100` to auto-flip per locale.
+8. Self-validate: call `get_screenshot(nodeId="<section.figmaNodeId>", fileKey="<figmaSource.fileKey>")`.
+   Compare your code's layout, element order, alignment, and directional elements
+   against the screenshot. Fix discrepancies.
+9. Mark task completed.
 ```
 
 ### 2.3 Monitor Progress
@@ -105,6 +126,13 @@ Monitor via `TaskList`. Address agent issues. When all complete, proceed to Phas
 ---
 
 ## Phase 3: Integrate & Validate
+
+### 3.0 Merge Translations
+
+Merge per-section translation files into unified locale files:
+- Read all `messages/ar/*.json`, combine into `messages/ar.json` keyed by filename stem
+- Read all `messages/en/*.json`, combine into `messages/en.json` keyed by filename stem
+- Delete the per-section directories
 
 ### 3.1 Build Check
 
@@ -120,15 +148,14 @@ Fix compilation errors. If an agent's component has errors, fix directly.
 npm run dev
 ```
 
-Open Chrome at 1440x900, navigate to `localhost:3000`. For each section:
+Open Chrome at 1440x900. Validate BOTH locales. For each section:
 
-1. **Chrome screenshot**: Scroll to section, capture
-2. **Figma screenshot**: `get_screenshot(nodeId="<section.figmaNodeId>", fileKey="<figmaSource.fileKey>")`
-3. **Quality check** — not pixel-matching:
-   - Does it look polished and professional?
-   - Are key visual elements present (colors, typography, images, spacing)?
-   - Is the layout clean?
-   - Does the overall feel match the design intent?
+1. **Default locale** (`localhost:3000/<defaultLocale>`): Scroll to section, capture Chrome screenshot.
+   Compare against Figma screenshot: `get_screenshot(nodeId="<section.figmaNodeId>", fileKey="<figmaSource.fileKey>")`
+   Quality check — polished, key visual elements present, layout clean, design intent matched.
+
+2. **Secondary locale** (`localhost:3000/<secondaryLocale>`): Scroll to section, capture Chrome screenshot.
+   Verify: text is in the correct language, layout direction is correct (LTR/RTL), directional icons flipped, no broken elements.
 
 Fix obvious issues directly. Escalate subjective design decisions to user.
 
@@ -144,5 +171,4 @@ Read ALL component files. Apply `.claude/skills/build-design/references/code-rev
 
 - NEVER `get_design_context` on nodes larger than a single section
 - ALWAYS "image" variants, never "edit"
-- **Content**: Do NOT copy Figma text. Write original, polished content for the project's purpose and language. Use Figma only for structure (element count, type, length).
-- **CMS Readiness**: ALL text and image paths go in `const content = { ... }` at the top. JSX only references `content.*`.
+- **i18n Readiness**: ALL translatable text goes in `messages/ar/<Component>.json` and `messages/en/<Component>.json`. Components use `getTranslations` / `useTranslations`. Image paths are inline in JSX.

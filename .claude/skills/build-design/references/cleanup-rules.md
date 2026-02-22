@@ -54,7 +54,7 @@ Replace Figma's fixed-width patterns with responsive equivalents:
 | `min-w-[1440px]` | remove |
 | `relative size-full` on root exports | `relative w-full` |
 
-Use a consistent container pattern across all sections. Choose appropriate max-width and horizontal padding based on the design.
+Use a consistent container pattern across all sections. Choose appropriate max-width and horizontal padding based on the design. Snap arbitrary pixel values to Tailwind's spacing scale where a close match exists.
 
 ## 5. Positioning Conversion
 
@@ -87,24 +87,33 @@ Also clean up image elements:
 - Remove `max-w-none` from images (rarely needed in flex/grid context)
 - Replace `object-cover pointer-events-none` -> `object-cover` (pointer-events-none is Figma artifact)
 - Remove `block` display class from `<img>` (images are inline-block naturally, or controlled by parent flex)
+- For SVGs: read the viewBox. Remove `preserveAspectRatio="none"` and `width="100%"`/`height="100%"` (Figma export artifacts). Size proportionally based on viewBox ratio.
 
-## 9. Directionality Considerations
+## 9. Logical Directional Properties (Mandatory)
 
-If the project uses RTL direction (check the manifest's `projectConfig.direction`):
+ALWAYS use logical properties — every project supports both RTL and LTR via locale switching.
 
-- Use logical properties where padding/margin should flip:
-  - `ml-*` -> `ms-*`, `mr-*` -> `me-*`
-  - `pl-*` -> `ps-*`, `pr-*` -> `pe-*`
-  - `left-*` -> `start-*`, `right-*` -> `end-*`
-- Do NOT add `flex-row-reverse` - RTL direction automatically reverses flex row
-- Remove redundant `dir="auto"` attributes on every element - the global `dir` on `<html>` handles this
-- Keep `dir="ltr"` only on elements containing content that must read left-to-right (e.g., email addresses, phone numbers, code)
+| Physical (NEVER use) | Logical (ALWAYS use) |
+|---|---|
+| `ml-*` | `ms-*` |
+| `mr-*` | `me-*` |
+| `pl-*` | `ps-*` |
+| `pr-*` | `pe-*` |
+| `left-*` | `start-*` |
+| `right-*` | `end-*` |
+| `text-left` | `text-start` |
+| `text-right` | `text-end` |
+| `rounded-l-*` | `rounded-s-*` |
+| `rounded-r-*` | `rounded-e-*` |
+| `border-l-*` | `border-s-*` |
+| `border-r-*` | `border-e-*` |
 
-If the project uses LTR direction, standard Tailwind directional classes (`ml-*`, `pl-*`, etc.) are fine.
+- Do NOT add `flex-row-reverse` — RTL `dir` automatically reverses flex row
+- Remove redundant `dir="auto"` — the `dir` on `<html>` handles this
+- Keep `dir="ltr"` only on inherently LTR content (email, phone, code, URLs)
+- Directional icons (arrows, chevrons): use `rtl:-scale-x-100` Tailwind variant to auto-flip
 
 ## 10. Motion
-
-Add motion to bring static Figma designs to life — page-load reveals, scroll-triggered entrances, hover states, and floating elements where appropriate.
 
 **Available tools:**
 - `fadeInUp` keyframe in `globals.css` for page-load animations
@@ -112,7 +121,3 @@ Add motion to bring static Figma designs to life — page-load reveals, scroll-t
 - `float` keyframe in `globals.css` for idle floating animations
 
 Only animate `transform` and `opacity` — never layout properties. The `globals.css` includes a `prefers-reduced-motion` media query that disables all animations.
-
-## 11. Spacing
-
-Use Tailwind's standard spacing scale instead of Figma's arbitrary pixel values. Follow best practices for consistent, readable spacing.

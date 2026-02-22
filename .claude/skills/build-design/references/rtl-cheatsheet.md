@@ -1,13 +1,16 @@
-# RTL Layout Cheat Sheet
+# Bidirectional Layout Cheat Sheet
 
-Quick reference for building components in RTL (`dir="rtl"`) projects.
+Every project supports both RTL (Arabic) and LTR (English). The `dir` attribute on `<html>` switches per locale. This reference explains how layout behavior changes with direction.
 
 ## Flex Direction
 
-- `flex-row` items flow **RIGHT → LEFT** (reversed from LTR)
-- First child in DOM = **rightmost** visually
-- Last child in DOM = **leftmost** visually
-- Do NOT add `flex-row-reverse` — RTL already reverses the row
+| `dir` | `flex-row` behavior |
+|---|---|
+| `rtl` | Items flow RIGHT → LEFT. First child = rightmost. |
+| `ltr` | Items flow LEFT → RIGHT. First child = leftmost. |
+
+Because direction switches per locale, use logical properties so layouts adapt automatically.
+Do NOT add `flex-row-reverse` in either direction.
 
 ## Justify & Align
 
@@ -40,24 +43,9 @@ Quick reference for building components in RTL (`dir="rtl"`) projects.
 
 Figma uses `-scale-y-100 rotate-180` wrappers to simulate RTL. **Remove all of these.** The actual RTL `dir` attribute handles directionality. When removing mirror hacks, the DOM order from the Figma code is already correct — just drop the transform wrappers.
 
-## Common Patterns
+## Key Principle
 
-**Nav bar** (logo right, links center, switcher left):
-```
-<nav className="flex items-center justify-between">
-  <Logo />        {/* rightmost */}
-  <NavLinks />    {/* center */}
-  <Switcher />    {/* leftmost */}
-</nav>
-```
-
-**Two-column hero** (text right, image left):
-```
-<div className="flex items-center">
-  <TextContent />   {/* rightmost */}
-  <ImageContent />  {/* leftmost */}
-</div>
-```
+With logical properties, the same code works for both RTL and LTR — no locale-specific layout overrides needed. The `dir` attribute on `<html>` handles all direction switching automatically.
 
 ## Form Inputs
 
@@ -66,5 +54,8 @@ Figma uses `-scale-y-100 rotate-180` wrappers to simulate RTL. **Remove all of t
 
 ## Directional Icons
 
-- Arrows, chevrons, and "forward/back" icons need `-scale-x-100` to flip for RTL (a right-pointing arrow should point left)
-- Non-directional icons (close, settings, search, plus) stay unchanged
+Use Tailwind's RTL variant for icons that should flip:
+```html
+<ChevronRight className="h-5 w-5 rtl:-scale-x-100" />
+```
+Non-directional icons (close, settings, search, plus) stay unchanged in both directions.

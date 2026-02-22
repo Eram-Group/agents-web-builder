@@ -11,7 +11,7 @@ compatibility: Claude Code. Requires Figma MCP server.
 Analyze a Figma page, set up the project, organize assets, and produce `.claude/design-manifest.json` — the handoff artifact for `/build-design`.
 
 **Input**: `$ARGUMENTS` — Figma URL or raw node ID.
-**Output**: Configured project + design manifest (images downloaded later by build agents).
+**Output**: Configured project + downloaded images + design manifest.
 
 ---
 
@@ -76,7 +76,8 @@ Analyze these Figma sections and cache their design context. Only analyze the "i
 
 === <section-name> ===
 IMAGES:
-- [figma-asset-url] | [intended-filename] | [description] | [dimensions if known]
+- [figma-asset-url] | [filename-stem] | [description] | [dimensions if known]
+(Do NOT guess file extensions. Record stems only — actual types are detected during download.)
 
 COLORS (from "image" variant only):
 - [hex] | [usage]
@@ -85,7 +86,7 @@ FONTS:
 - [family] | [weight] | [sizes]
 
 ISSUES:
-- BLOCKER: [description] | [node ID]
+- BLOCKER: [what's wrong] | KEEP: [what to preserve from design] | [node ID]
 - WARNING: [description]
 - CONTENT: [description]
 (or "None")
@@ -97,6 +98,9 @@ NOTES:
 - Shared asset references: [any refs to shared images]
 - Gotchas: [anything build agent can't see from Figma alone]
 (or "None")
+
+LAYOUT:
+- [single natural-language line describing spatial structure, element groups, and reading order]
 ```
 
 ### 1.4 Aggregate & Build Token Maps
@@ -104,87 +108,73 @@ NOTES:
 Parse each agent's structured output:
 
 - **Colors**: Merge from all agents. Frequently used colors → semantic tokens. One-offs as arbitrary values.
-- **Fonts**: Union all family + weight + size combinations.
+- **Fonts**: Detect primary font from Figma. Select a complementary font for the secondary locale (e.g., Arabic design → pick clean Latin font like Inter for EN). Record both in locale-keyed fonts map.
 - **Shared images**: Same URL in 2+ agents → `shared/`.
 - **Issues**: Split by prefix — `BLOCKER:` gates workflow, `WARNING:` stored in manifest, `CONTENT:` stored in `contentNotes[]` (not shown to user).
+- **Shared components**: When the same UI pattern appears in 2+ sections (store badges, identical CTA buttons), flag for shared component creation in Phase 2.
 - **Page context**: Derive `pageContext` from the first 2 snapshot files (now cached at `.claude/figma-snapshots/`): section spacing, container width, heading scale, button style, card style. Snap to Tailwind scale. Include `projectPurpose`.
 
 ### 1.5 Present Comprehensive Report
 
-Present ONE report:
+Present report covering: section list, locales (always AR + EN, note which is default), tokens summary, blockers, warnings. Content issues NOT shown — record in `contentNotes[]` for build agents.
 
-```
-## Sections (N total)
-1. <SectionName> (node X:Y) ~Hpx → SectionName.tsx
-2. ...
-
-## Language & Direction
-Detected: <languages>. Direction: <ltr/rtl>. Change?
-
-## Design Tokens
-- Font: <family> (weights: <list>)
-- Colors: N tokens (primary, gold, dark, ...)
-
-## Issues
-
-### Blockers (must fix in Figma before proceeding)
-- [Section] Issue description
-
-### Warnings (noted for build agents)
-- [Section] Issue description
-
-## No issues found
-(if clean)
-
-Proceed after resolving blockers?
-```
-
-**Content issues** are NOT presented to the user. Record in `contentNotes[]`. Build agents handle them.
-
-Wait for user to confirm sections, language, and resolve blockers. Re-fetch affected sections if changes were made.
+Wait for user to confirm sections, default locale, and resolve blockers. Re-fetch affected sections if changes were made.
 
 ---
 
 ## Phase 2: Setup
 
-### 2.1 Prepare Image Directories & Record URLs
+### 2.1 Download Images & Verify Types
 
-Create empty directory structure:
+Create directory structure:
 - `public/images/<section-kebab>/` for each section
 - `public/images/shared/` for cross-section images
 
-Do NOT download images. Instead, for each image identified during Phase 1.3:
-1. Assign a `codePath` (e.g., `/images/hero/hero-bg.png`) following kebab-case naming
-2. Record the original Figma asset URL as `figmaAssetUrl`
-3. Both fields are written into the manifest (Phase 2.3)
+Download all images. Shared images first, then section images. For each:
+1. Assign a `codePath` stem (e.g., `/images/hero/hero-bg`) following kebab-case naming
+2. `curl` the `figmaAssetUrl` to a temp path
+3. Run `file <path>` to detect actual type
+4. Set correct extension (`.png`/`.svg`/`.jpg`/`.webp`) based on detected type
+5. Move to final codePath under `public/`
+6. For SVGs: remove `preserveAspectRatio="none"` and `width="100%"`/`height="100%"` attributes (Figma export artifacts)
 
-Build agents will download their own images using these URLs.
+Write resolved codePaths (with correct extensions) to the manifest. Keep `figmaAssetUrl` for provenance.
 
-### 2.2 Create Project Files
+If a download fails (expired URL or 403), call `get_design_context` for that section to get fresh URLs and retry.
 
-1. **`app/layout.tsx`**: `lang`, `dir`, font via `next/font/google` with all needed weights
-2. **`app/globals.css`**: `@theme` block with color tokens. Font applied via:
-   ```css
-   * { font-family: var(--font-sans); }
-   button, input, select, textarea { font-family: inherit; }
-   ```
-3. **Component placeholders**: One per section
-4. **`app/page.tsx`**: Import and render all sections in visual order
-5. **`lib/use-scroll-reveal.ts`**: `"use client"` hook that observes `[data-reveal]` elements and adds `.visible` class when they scroll into view (one-time trigger).
+### 2.2 Create Shared Components
 
-### 2.3 Write Manifest
+If shared components were flagged in Phase 1.4 (same UI pattern in 2+ sections), create the component files at `components/shared/` and add `sharedComponents` array to the manifest.
+
+### 2.3 Create Project Files
+
+Run `npm install next-intl` first.
+
+1. **`next.config.ts`**: Wrap with `createNextIntlPlugin`
+2. **`i18n/routing.ts`**: `defineRouting({ locales: ['ar', 'en'], defaultLocale: '<detected>' })`
+3. **`i18n/request.ts`**: `getRequestConfig` — loads `messages/<locale>.json` for the requested locale
+4. **`middleware.ts`**: `createMiddleware(routing)` with matcher `['/', '/(ar|en)/:path*']`
+5. **`messages/ar/`** and **`messages/en/`**: Empty directories (build agents write per-section files)
+6. **`app/[locale]/layout.tsx`**: Dynamic `lang`/`dir` from locale param (`ar`=RTL, `en`=LTR). Load both fonts via `next/font/google` (one per locale). Wrap children in `NextIntlClientProvider`. Use `generateStaticParams` for all locales.
+7. **`app/[locale]/page.tsx`**: Import and render all sections with `setRequestLocale`
+8. **`app/globals.css`**: `@theme` block with color tokens
+9. **Component placeholders**: One per section
+10. **`lib/use-scroll-reveal.ts`**: `"use client"` hook that observes `[data-reveal]` elements and adds `.visible` class when they scroll into view (one-time trigger)
+11. **`components/shared/LocaleSwitcher.tsx`**: Functional locale switcher using next-intl's `Link`
+
+### 2.4 Write Manifest
 
 Create `.claude/design-manifest.json` per `references/manifest-schema.json`.
 
 Ensure each image entry in `sections[].images` and `sharedImages` includes both `codePath` and `figmaAssetUrl`.
 
-### 2.4 Verify & Summarize
+### 2.5 Verify & Summarize
 
 ```bash
 npm run dev
 ```
 
-Present: section count, image URLs mapped (N total), token count, warnings, and: "Manifest ready. Run `/build-design` to start."
+Verify both `localhost:3000/ar` and `localhost:3000/en` resolve. Present: section count, images (N total), token count, warnings, and: "Manifest ready. Run `/build-design` to start."
 
 ---
 

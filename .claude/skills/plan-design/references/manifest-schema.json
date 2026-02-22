@@ -21,11 +21,11 @@
     "projectConfig": {
       "type": "object",
       "description": "Project configuration set up by plan-design.",
-      "required": ["framework", "language", "direction"],
+      "required": ["framework", "locales", "defaultLocale"],
       "properties": {
         "framework": { "type": "string", "description": "e.g., 'Next.js 15'" },
-        "language": { "type": "string", "description": "HTML lang attribute value, e.g., 'ar', 'en'" },
-        "direction": { "type": "string", "enum": ["rtl", "ltr"], "description": "HTML dir attribute value" }
+        "locales": { "type": "array", "items": { "type": "string" }, "description": "Always ['ar', 'en']." },
+        "defaultLocale": { "type": "string", "description": "Primary locale detected from the Figma design." }
       }
     },
     "globalTokens": {
@@ -39,11 +39,13 @@
         },
         "fonts": {
           "type": "object",
-          "properties": {
-            "family": { "type": "string" },
-            "weights": {
-              "type": "array",
-              "items": { "type": "integer" }
+          "description": "Keyed by locale. Each locale may have a different font family.",
+          "additionalProperties": {
+            "type": "object",
+            "required": ["family", "weights"],
+            "properties": {
+              "family": { "type": "string" },
+              "weights": { "type": "array", "items": { "type": "integer" } }
             }
           }
         }
@@ -56,8 +58,20 @@
         "required": ["codePath", "figmaAssetUrl"],
         "properties": {
           "codePath": { "type": "string", "description": "Path for <img src>." },
-          "figmaAssetUrl": { "type": "string", "description": "Figma MCP asset URL. Build agents download this to codePath." },
+          "figmaAssetUrl": { "type": "string", "description": "Figma MCP asset URL. Used for provenance and re-download if needed." },
           "description": { "type": "string" }
+        }
+      }
+    },
+    "sharedComponents": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["componentPath", "description", "usedBy"],
+        "properties": {
+          "componentPath": { "type": "string", "description": "Path relative to project root." },
+          "description": { "type": "string" },
+          "usedBy": { "type": "array", "items": { "type": "string" }, "description": "ComponentNames that import this." }
         }
       }
     },
@@ -87,7 +101,7 @@
               "required": ["codePath", "figmaAssetUrl"],
               "properties": {
                 "codePath": { "type": "string", "description": "Path for <img src>." },
-                "figmaAssetUrl": { "type": "string", "description": "Figma MCP asset URL. Build agents download this to codePath." },
+                "figmaAssetUrl": { "type": "string", "description": "Figma MCP asset URL. Used for provenance and re-download if needed." },
                 "type": {
                   "type": "string",
                   "enum": ["background", "photo", "icon", "badge", "decorative", "mockup"]
