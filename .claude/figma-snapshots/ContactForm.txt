@@ -1,0 +1,133 @@
+const imgImage119 = "https://www.figma.com/api/mcp/asset/e48bf911-7cbf-4066-96c4-cbaebe88c3c6";
+const imgVector = "https://www.figma.com/api/mcp/asset/adc86f0d-ddc3-4868-b894-1a722a1bb5d2";
+const imgTextAreaResizeHandle = "https://www.figma.com/api/mcp/asset/122c30ed-d38c-44aa-9e40-3416dbaec2c3";
+const imgVector190 = "https://www.figma.com/api/mcp/asset/0fedb4c2-1beb-4ee6-800b-cc7c210d5a16";
+
+function Component({ className }: { className?: string }) {
+  return (
+    <div className={className || ""} data-name="Component 72" data-node-id="4698:9383">
+      <div className="-translate-y-1/2 h-[720px] overflow-clip relative rounded-[30px] w-[591px]" data-name="Property 1=image" data-node-id="4698:9382">
+        <div className="absolute h-[720px] left-0 top-0 w-[591px]" data-name="image 119" data-node-id="4698:9379">
+          <img alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImage119} />
+        </div>
+        <div className="absolute content-stretch flex flex-col gap-[8px] items-end not-italic right-[30px] text-right text-white top-[508px] w-[605px] whitespace-pre-wrap" data-name="Text" data-node-id="4698:9368">
+          <p className="font-['IBM_Plex_Sans_Arabic:SemiBold',sans-serif] leading-[1.4] relative shrink-0 text-[48px] w-full" dir="auto" data-node-id="4698:9369">
+            انضم إلى شبكة شركائنا
+          </p>
+          <p className="font-['IBM_Plex_Sans_Arabic:Regular',sans-serif] leading-[1.6] relative shrink-0 text-[25.961px] w-full" dir="auto" data-node-id="4698:9370">
+            هل أنت مقدم خدمات في مجال الحج والعمرة؟ انضم إلينا واستفد من منصتنا الرائدة للوصول إلى آلاف العملاء
+          </p>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+export default function Feature() {
+  return (
+    <div className="border-[#efb78f] border-[1.69px] border-solid relative size-full" data-name="Feature_2" data-node-id="4695:19109" style={{ backgroundImage: "linear-gradient(145.56468263516044deg, rgba(254, 255, 239, 0.3) 5.2941%, rgba(255, 241, 228, 0.3) 11.366%, rgba(255, 239, 232, 0.3) 21.473%, rgba(250, 249, 247, 0.3) 50.796%)" }}>
+      <div className="absolute flex items-center justify-center left-[-1.69px] size-[295px] top-[-2.11px]">
+        <div className="-rotate-90 -scale-y-100 flex-none">
+          <div className="relative size-[295px]" data-name="Vector" data-node-id="4695:19110">
+            <img alt="" className="absolute block max-w-none size-full" src={imgVector} />
+          </div>
+        </div>
+      </div>
+      <div className="-translate-y-1/2 absolute content-stretch flex flex-col gap-[40px] items-start left-[98.31px] top-[calc(50%-0.21px)] w-[601px]" data-name="Contact Form" data-node-id="4695:19111">
+        <div className="content-stretch flex flex-col gap-[7.42px] items-end not-italic relative shrink-0 text-right w-full whitespace-pre-wrap" data-node-id="4695:19112">
+          <p className="font-['IBM_Plex_Sans_Arabic:SemiBold',sans-serif] leading-[1.4] relative shrink-0 text-[#036334] text-[28px] w-full" dir="auto" data-node-id="4695:19113">
+            سجل بياناتك الآن
+          </p>
+          <p className="font-['IBM_Plex_Sans_Arabic:Regular',sans-serif] leading-[1.2] relative shrink-0 text-[#66512d] text-[25.961px] w-full" dir="auto" data-node-id="4695:19114">
+            املأ النموذج أدناه وسيتواصل معك فريقنا في أقرب وقت ممكن
+          </p>
+        </div>
+        <div className="content-stretch flex flex-col gap-[var(--other\/gap\/9,16px)] items-start relative shrink-0 w-full" data-name="Form Details" data-node-id="4695:19118">
+          <div className="content-stretch flex flex-col gap-[var(--other\/gap\/3,4px)] items-end relative shrink-0 w-full" data-name="Input Field" data-node-id="4695:19119">
+            <div className="content-stretch flex gap-[var(--other\/gap\/3,4px)] items-center relative shrink-0" data-node-id="4695:19120">
+              <p className="font-['IBM_Plex_Sans_Arabic:Regular',sans-serif] leading-[1.4] not-italic relative shrink-0 text-[14px] text-[color:var(--color\/gray\/500,#a1a1a1)] tracking-[-0.28px]" dir="auto" data-node-id="4695:19121">
+                الاسم
+              </p>
+            </div>
+            <div className="border border-[var(--color\/gray\/200,#dfdfdf)] border-solid content-stretch flex gap-[var(--other\/gap\/2,8px)] items-center justify-end px-[var(--other\/gap\/4,16px)] py-[var(--other\/gap\/3,12px)] relative rounded-[var(--other\/radius\/full-corner,999px)] shrink-0 w-full" data-node-id="4695:19123">
+              <div className="content-stretch flex flex-[1_0_0] gap-[var(--other\/gap\/5,8px)] items-center min-h-px min-w-px relative" data-node-id="4695:19124">
+                <p className="flex-[1_0_0] font-['IBM_Plex_Sans_Arabic:Regular',sans-serif] leading-[1.4] min-h-px min-w-px not-italic relative text-[16px] text-[color:var(--color\/dark\/500,#060613)] text-right whitespace-pre-wrap" dir="auto" data-node-id="4695:19126">
+                  احمد محمد السد
+                </p>
+              </div>
+            </div>
+          </div>
+          <div className="content-stretch flex flex-col gap-[var(--other\/gap\/3,4px)] items-end relative shrink-0 w-full" data-name="Input Field" data-node-id="4695:19129">
+            <div className="content-stretch flex gap-[var(--other\/gap\/3,4px)] items-center relative shrink-0" data-node-id="4695:19130">
+              <p className="font-['IBM_Plex_Sans_Arabic:Regular',sans-serif] leading-[1.4] not-italic relative shrink-0 text-[14px] text-[color:var(--color\/gray\/500,#a1a1a1)] tracking-[-0.28px]" dir="auto" data-node-id="4695:19131">
+                التواصل
+              </p>
+            </div>
+            <div className="border border-[var(--color\/gray\/200,#dfdfdf)] border-solid content-stretch flex gap-[var(--other\/gap\/2,8px)] items-center px-[var(--other\/gap\/4,16px)] py-[var(--other\/gap\/3,12px)] relative rounded-[var(--other\/radius\/full-corner,999px)] shrink-0 w-full" data-node-id="4695:19133">
+              <div className="content-stretch flex flex-[1_0_0] gap-[var(--other\/gap\/5,8px)] items-center min-h-px min-w-px relative" data-node-id="4695:19134">
+                <p className="flex-[1_0_0] font-['Plus_Jakarta_Sans:Regular',sans-serif] font-normal leading-[1.4] min-h-px min-w-px relative text-[16px] text-[color:var(--color\/dark\/500,#060613)] text-right whitespace-pre-wrap" data-node-id="4695:19136">
+                  perry.mate@example.com
+                </p>
+              </div>
+            </div>
+          </div>
+          <div className="content-stretch flex flex-col gap-[var(--other\/gap\/3,4px)] items-end relative shrink-0 w-full" data-name="Text Area" data-node-id="4695:19139">
+            <div className="content-stretch flex flex-col items-start relative shrink-0 w-full" data-name="Label + Text Area Container" data-node-id="4695:19140">
+              <div className="border border-[var(--color\/gray\/200,#dfdfdf)] border-solid content-stretch flex gap-[16px] h-[138.001px] items-start max-h-[138.00100708007812px] min-h-[138.00100708007812px] overflow-clip p-[var(--utilities\/gap\/4,16px)] relative rounded-[var(--other\/radius\/xl,16px)] shrink-0 w-full" data-name="Text Area Container" data-node-id="4695:19141">
+                <p className="flex-[1_0_0] font-['IBM_Plex_Sans_Arabic:Regular',sans-serif] h-full leading-[1.4] max-h-[106.00100708007812px] min-h-px min-w-px not-italic overflow-hidden relative text-[16px] text-[color:var(--color\/gray\/300,#c8c8c8)] text-ellipsis text-right whitespace-nowrap" dir="auto" data-node-id="4695:19142">
+                  أدخل رسالتك
+                </p>
+                <div className="absolute right-0 size-[8px] top-[128px]" data-name="Text Area Resize Handle" data-node-id="4695:19143">
+                  <img alt="" className="absolute block max-w-none size-full" src={imgTextAreaResizeHandle} />
+                </div>
+              </div>
+            </div>
+            <p className="font-['Plus_Jakarta_Sans:Regular',sans-serif] font-normal leading-[1.4] relative shrink-0 text-[14px] text-[color:var(--color\/gray\/500,#a1a1a1)] tracking-[-0.28px]" data-node-id="4695:19145">
+              0/100
+            </p>
+          </div>
+        </div>
+        <div className="content-stretch flex flex-col items-start pl-[var(--other\/gap\/11,24px)] pr-[var(--other\/gap\/3,4px)] py-[var(--other\/gap\/3,4px)] relative rounded-[var(--other\/radius\/full-corner,999px)] shrink-0" data-name="Button" data-node-id="4695:19146" style={{ backgroundImage: "linear-gradient(254.04217045076726deg, rgb(19, 116, 57) 1.6336%, rgb(102, 149, 63) 95.98%)" }}>
+          <div className="content-stretch flex gap-[var(--other\/gap\/6,10px)] items-center relative shrink-0" data-node-id="4695:19147">
+            <p className="font-['IBM_Plex_Sans_Arabic:Medium',sans-serif] leading-[1.4] not-italic relative shrink-0 text-[16px] text-[color:var(--color\/netural\/white,white)] text-center" dir="ltr" data-node-id="4695:19149">
+              أرسل رسالتك
+            </p>
+            <div className="bg-[var(--color\/primary\/600,#403bf0)] content-stretch flex flex-col items-start p-[var(--other\/gap\/7,12px)] relative shrink-0" data-name="Button" data-node-id="4695:19150">
+              <div className="overflow-clip relative shrink-0 size-[24px]" data-name="Huge-icon/arrows/outline/arrow-right" data-node-id="I4695:19150;15:5018">
+                <div className="absolute bottom-[33.33%] flex items-center justify-center left-1/4 right-1/4 top-[33.33%]">
+                  <div className="flex-none h-[12px] rotate-90 w-[8px]">
+                    <div className="relative size-full" data-node-id="I4695:19150;15:5018;12:15385">
+                      <div className="absolute inset-[-4.17%_-6.25%]">
+                        <img alt="" className="block max-w-none size-full" src={imgVector190} />
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <Component className="-translate-y-1/2 absolute h-[720px] left-[747.31px] overflow-clip rounded-[30px] top-[calc(50%-0.08px)] w-[591px]" />
+    </div>
+  );
+}
+
+--- SCREENSHOT ---
+[Screenshot of section included in get_design_context output]
+
+--- METADATA ---
+Node ID: 4695:19109
+Dimensions: 1440x789px (approx from design)
+File key: OuzpQ5HrhvdZACbZ5hZILb
+
+--- STYLE INFO ---
+Text md/Regular: Font(family: "Plus Jakarta Sans", style: Regular, size: 16, weight: 400, lineHeight: 1.4, letterSpacing: 0)
+Text sm/Regular: Font(family: "Plus Jakarta Sans", style: Regular, size: 14, weight: 400, lineHeight: 1.4, letterSpacing: -2)
+Linear gradient background
+
+--- ASSET URLS ---
+imgImage119 (partner CTA image): https://www.figma.com/api/mcp/asset/e48bf911-7cbf-4066-96c4-cbaebe88c3c6
+imgVector (decorative corner pattern): https://www.figma.com/api/mcp/asset/adc86f0d-ddc3-4868-b894-1a722a1bb5d2
+imgTextAreaResizeHandle: https://www.figma.com/api/mcp/asset/122c30ed-d38c-44aa-9e40-3416dbaec2c3
+imgVector190 (arrow icon in button): https://www.figma.com/api/mcp/asset/0fedb4c2-1beb-4ee6-800b-cc7c210d5a16

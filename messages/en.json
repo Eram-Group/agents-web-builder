@@ -1,0 +1,136 @@
+{
+  "HeroSection": {
+    "nav": {
+      "home": "Home",
+      "features": "Features",
+      "services": "Services",
+      "download": "Download App"
+    },
+    "language": "EN",
+    "heading": "Welcome to Almansk",
+    "subtitle": "Your spiritual companion for daily prayers, Hajj & Umrah",
+    "description": "Enjoy a comprehensive Islamic app designed to support your spiritual journey with precision and elegance.",
+    "googlePlayAlt": "Get it on Google Play",
+    "appStoreAlt": "Download on the App Store",
+    "logoAlt": "Almansk",
+    "phoneMockupAlt": "Almansk app interface"
+  },
+  "KeyFeatures": {
+    "heading": "Welcome to Almansk",
+    "subtitle": "A comprehensive Islamic app designed to support your spiritual journey with precision and elegance.",
+    "features": {
+      "insurance": {
+        "title": "Comprehensive Insurance",
+        "description": "Full travel insurance coverage for complete peace of mind throughout your journey."
+      },
+      "guidance": {
+        "title": "Expert Guidance",
+        "description": "Experienced multilingual guides to accompany you on your spiritual pilgrimage."
+      },
+      "accommodation": {
+        "title": "Luxury Accommodation",
+        "description": "Four and five-star hotels near the Holy Mosques for effortless access."
+      },
+      "flights": {
+        "title": "Direct Flights",
+        "description": "Comfortable non-stop flights to Jeddah and Madinah with top airlines."
+      },
+      "support": {
+        "title": "24/7 Support",
+        "description": "Round-the-clock customer support before, during, and after your trip."
+      },
+      "packages": {
+        "title": "All-Inclusive Packages",
+        "description": "Accommodation, transport, and meals all bundled into one seamless package."
+      },
+      "scheduling": {
+        "title": "Flexible Scheduling",
+        "description": "Multiple departure dates throughout the year to fit your schedule."
+      },
+      "tours": {
+        "title": "Visit Tours",
+        "description": "Explore the historic Islamic landmarks in Makkah and Madinah."
+      }
+    }
+  },
+  "HowItWorks": {
+    "heading": "Discover How Almansk Guides Your Journey",
+    "subtitle": "Six simple steps to make your Hajj and Umrah experience seamless and spiritually fulfilling.",
+    "step1Title": "Register Your Journey",
+    "step1Desc": "Create your account and enter your Hajj or Umrah trip details in seconds.",
+    "step2Title": "Follow Your Rituals Step by Step",
+    "step2Desc": "Get detailed guidance for every ritual with smart reminders at the right moment.",
+    "step3Title": "Listen to Duas and Adhkar",
+    "step3Desc": "Authentic supplications in audio and text for every sacred site and ritual.",
+    "step4Title": "Explore the Holy Sites",
+    "step4Desc": "Interactive maps and visual guides to key landmarks in Makkah and Madinah.",
+    "step5Title": "Connect with Spiritual Guides",
+    "step5Desc": "Consult certified scholars and guides to answer your religious questions.",
+    "step6Title": "Complete Your Journey with Peace",
+    "step6Desc": "Review your completed rituals and receive a certificate of your spiritual journey.",
+    "phoneAlt": "Almansk app interface"
+  },
+  "WhyChooseUs": {
+    "heading": "Why Choose Us",
+    "subtitle": "Comprehensive services to make your Hajj and Umrah journey seamless and spiritually enriching",
+    "smartCompass": {
+      "title": "Smart Compass",
+      "description": "Find the precise Qibla direction from anywhere in the world using advanced GPS technology. An interactive compass that works offline, serving as your trusted guide for every prayer."
+    },
+    "hajjGuide": {
+      "title": "Hajj & Umrah Guide",
+      "description": "A comprehensive guide that walks you through every ritual of Hajj and Umrah step by step, complete with authentic supplications. Track your progress and receive audio-visual guidance at each stage."
+    },
+    "tripManagement": {
+      "title": "Trip Management",
+      "description": "Keep track of your daily itinerary, important dates, and group event reminders. Organize your entire journey from accommodation and transport to visiting the sacred sites."
+    },
+    "services": {
+      "title": "Services",
+      "description": "Access complete information on available transportation, SIM cards, and essential services across the holy sites. Everything you need for a comfortable journey, all in one place."
+    },
+    "smartCompassAlt": "Smart Compass screen",
+    "hajjGuideAlt": "Hajj & Umrah Guide screen",
+    "tripManagementAlt": "Trip Management screen",
+    "servicesAlt": "Services screen"
+  },
+  "ContactForm": {
+    "heading": "Register Your Interest",
+    "subtitle": "Fill out the form below and a member of our team will be in touch shortly.",
+    "nameLabel": "Full Name",
+    "namePlaceholder": "Enter your full name",
+    "emailLabel": "Email Address",
+    "emailPlaceholder": "example@email.com",
+    "messageLabel": "Your Message",
+    "messagePlaceholder": "Write your message here...",
+    "charCount": "{count}/100",
+    "submitButton": "Send Message",
+    "imageHeading": "Join Our Partner Network",
+    "imageSubtitle": "Are you a Hajj and Umrah service provider? Join our platform and connect with thousands of pilgrims."
+  },
+  "PartnersCta": {
+    "quickLinks": "Quick Links",
+    "link1": "Hajj & Umrah Packages",
+    "link2": "Umrah Packages",
+    "link3": "Group Trips",
+    "link4": "Rituals Guide",
+    "phoneLabel": "Phone Number",
+    "phoneValue": "+966 50 000 0000",
+    "emailLabel": "Email Address",
+    "emailValue": "info@almansak.com",
+    "whatsappLabel": "WhatsApp",
+    "whatsappValue": "+966 50 000 0000",
+    "appStoreAlt": "Download on the App Store",
+    "googlePlayAlt": "Get it on Google Play",
+    "logoAlt": "Almansk",
+    "phoneMockupAlt": "Almansk app interface"
+  },
+  "Footer": {
+    "privacyPolicy": "Privacy Policy",
+    "termsAndConditions": "Terms & Conditions",
+    "copyright": "All rights reserved © {year}.",
+    "facebookAlt": "Facebook",
+    "instagramAlt": "Instagram",
+    "xAlt": "X"
+  }
+}

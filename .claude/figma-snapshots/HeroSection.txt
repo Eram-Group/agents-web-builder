@@ -1,0 +1,119 @@
+const imgDireactionDown = "https://www.figma.com/api/mcp/asset/e403122f-f3a5-4e84-8a6b-5e36fe45f126";
+const imgImage108 = "https://www.figma.com/api/mcp/asset/d3650b95-290e-44ee-b22c-1c65d3208f54";
+const imgImage107 = "https://www.figma.com/api/mcp/asset/25e1a50b-81ca-486f-b9f1-b13ad691bd81";
+const imgVector = "https://www.figma.com/api/mcp/asset/edd409ee-f901-4d18-a3ed-d337801b8d42";
+const imgEncapsulatedGroup = "https://www.figma.com/api/mcp/asset/cb378eaf-26a9-4825-8f24-a593bb171200";
+const imgEncapsulatedGroup1 = "https://www.figma.com/api/mcp/asset/3fa0103a-129e-418b-b552-ebece446c122";
+
+function HugeIconArrowsSolidDirectionDown({ className }: { className?: string }) {
+  return (
+    <div className={className || "relative size-[24px]"} data-name="Huge-icon/arrows/solid/direction-down 01" data-node-id="15:28319">
+      <div className="absolute inset-[38.54%_26.04%]" data-name="direaction down" data-node-id="15:28320">
+        <img alt="" className="absolute block max-w-none size-full" src={imgDireactionDown} />
+      </div>
+    </div>
+  );
+}
+
+export default function HeroSection() {
+  return (
+    <div className="relative size-full" data-name="Hero Section" data-node-id="4703:384">
+      <div className="absolute h-[759px] left-0 top-0 w-[1440px]" data-name="image 108" data-node-id="4703:385">
+        <img alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImage108} />
+      </div>
+      <div className="absolute flex h-[94px] items-center justify-center right-0 top-0 w-[1440px]">
+        <div className="-scale-y-100 flex-none rotate-180">
+          <div className="content-stretch flex gap-[var(--other\/gap\/13,32px)] h-[94px] items-center justify-end px-[100px] py-[var(--other\/gap\/9,16px)] relative w-[1440px]" data-name="Header" data-node-id="4703:386">
+            <div className="flex items-center justify-center relative shrink-0">
+              <div className="-scale-y-100 flex-none rotate-180">
+                <div className="h-[67.513px] relative w-[67.351px]" data-name="Vector" data-node-id="4703:493">
+                  <img alt="" className="absolute block max-w-none size-full" src={imgVector} />
+                </div>
+              </div>
+            </div>
+            <div className="content-stretch flex flex-[1_0_0] gap-[var(--other\/gap\/13,32px)] items-center justify-center min-h-px min-w-px relative" data-node-id="4703:388">
+              <div className="flex items-center justify-center relative shrink-0">
+                <div className="-scale-y-100 flex-none rotate-180">
+                  <p className="font-['IBM_Plex_Sans_Arabic:Medium',sans-serif] leading-[1.4] not-italic relative text-[#63400f] text-[16px] text-center" dir="auto" data-node-id="4703:389">
+                    الرئيسية
+                  </p>
+                </div>
+              </div>
+              <div className="bg-gradient-to-b border border-[rgba(255,255,255,0.4)] border-solid content-stretch flex from-[#afc316] from-[26.829%] h-[44px] items-start justify-end pb-[12px] pt-[9px] px-[var(--other\/gap\/7,12px)] relative rounded-[var(--other\/radius\/full-corner,999px)] shrink-0 to-[#106233] to-[125.61%] via-[#52a16f] via-[42.061%]" data-node-id="4703:390">
+                <div className="flex items-center justify-center relative shrink-0">
+                  <div className="-scale-y-100 flex-none rotate-180">
+                    <div className="flex flex-col font-['IBM_Plex_Sans_Arabic:Medium',sans-serif] justify-center leading-[0] not-italic relative text-[16px] text-[color:var(--color\/netural\/white,white)] text-center whitespace-nowrap" data-node-id="4703:391">
+                      <p className="leading-[1.4]" dir="auto">
+                        الميزات
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div className="flex items-center justify-center relative shrink-0">
+                <div className="-scale-y-100 flex-none rotate-180">
+                  <p className="font-['IBM_Plex_Sans_Arabic:Medium',sans-serif] leading-[1.4] not-italic relative text-[#63400f] text-[16px] text-center" dir="auto" data-node-id="4703:392">
+                    الخدمات
+                  </p>
+                </div>
+              </div>
+              <div className="flex items-center justify-center relative shrink-0">
+                <div className="-scale-y-100 flex-none rotate-180">
+                  <p className="font-['IBM_Plex_Sans_Arabic:Medium',sans-serif] leading-[1.4] not-italic relative text-[#63400f] text-[16px] text-center" dir="auto" data-node-id="4703:393">
+                    تنزيل التطبيق
+                  </p>
+                </div>
+              </div>
+            </div>
+            <div className="bg-gradient-to-b content-stretch flex from-[#ffefda] gap-[1.33px] h-[44px] items-center justify-center pl-[2px] pr-[7px] py-[5.33px] relative rounded-[41.333px] shadow-[0px_1.333px_0px_0px_rgba(208,155,100,0.3)] shrink-0 to-[#ffe8d1]" data-name="Button" data-node-id="4703:394">
+              <div className="content-stretch flex flex-col items-start p-[9.5px] relative rounded-[790.875px] shrink-0" data-name="Button" data-node-id="4703:395" style={{ backgroundImage: "linear-gradient(110.75300665063deg, rgb(175, 195, 22) 0%, rgb(82, 161, 111) 44.532%, rgb(16, 98, 51) 98.54%)" }}>
+                <div className="flex items-center justify-center relative shrink-0">
+                  <div className="-scale-y-100 flex-none rotate-180">
+                    <p className="font-['IBM_Plex_Sans_Arabic:Regular',sans-serif] leading-[1.4] not-italic relative text-[16px] text-[color:var(--color,white)] text-center" dir="auto" data-node-id="4703:396">
+                      عربي
+                    </p>
+                  </div>
+                </div>
+              </div>
+              <div className="flex items-center justify-center relative shrink-0">
+                <div className="-scale-y-100 flex-none rotate-180">
+                  <HugeIconArrowsSolidDirectionDown className="overflow-clip relative size-[24px]" />
+                </div>
+              </div>
+              <div className="absolute inset-0 pointer-events-none rounded-[inherit] shadow-[inset_0px_1.333px_0px_0px_white]" />
+            </div>
+          </div>
+        </div>
+      </div>
+      <div className="absolute h-[620px] left-[113px] top-[139px] w-[619px]" data-name="image 107" data-node-id="4703:400">
+        <img alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImage107} />
+      </div>
+      <div className="absolute content-stretch flex flex-col gap-[27.42px] items-start right-[206px] top-[234px] w-[574px]" data-node-id="4703:401">
+        <p className="font-['IBM_Plex_Sans_Arabic:SemiBold',sans-serif] leading-[1.4] not-italic relative shrink-0 text-[#036334] text-[38px] text-right w-full whitespace-pre-wrap" dir="auto" data-node-id="4703:402">
+          مرحبًا بكم في المناسك الذكي
+        </p>
+        <div className="content-stretch flex flex-col gap-[27px] items-end relative shrink-0 w-full" data-node-id="4703:403">
+          <div className="content-stretch flex flex-col font-['IBM_Plex_Sans_Arabic:Medium',sans-serif] gap-[2px] items-end not-italic relative shrink-0 text-[#66512d] text-right w-full whitespace-pre-wrap" data-node-id="4703:404">
+            <p className="leading-[1.2] min-w-full relative shrink-0 text-[17.307px] w-[min-content]" dir="auto" data-node-id="4703:405">
+              رفيقك الروحي يسافر الصلوات اليومية والحج والعمرة
+            </p>
+            <p className="leading-[1.7] relative shrink-0 text-[25.961px] w-[552px]" dir="auto" data-node-id="4703:406">
+              استمتع بتطبيق إسلامي شامل مصمم لدعم مسيرتك الروحية بدقة وأناقة.
+            </p>
+          </div>
+          <div className="content-stretch flex gap-[var(--other\/gap\/9,16px)] items-center justify-end relative shrink-0" data-name="Quick Action" data-node-id="4703:407">
+            <div className="h-[56px] overflow-clip relative shrink-0 w-[189px]" data-name="Encapsulated Group" data-node-id="4703:408">
+              <img alt="" className="absolute block max-w-none size-full" src={imgEncapsulatedGroup} />
+            </div>
+            <div className="h-[56px] overflow-clip relative shrink-0 w-[189px]" data-name="Encapsulated Group" data-node-id="4703:422">
+              <img alt="" className="absolute block max-w-none size-full" src={imgEncapsulatedGroup1} />
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+--- SCREENSHOT INCLUDED (see Figma MCP output_image) ---
+--- STYLES: Linear gradients, #28303F ---

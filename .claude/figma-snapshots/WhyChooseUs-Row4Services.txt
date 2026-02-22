@@ -1,0 +1,63 @@
+// Sub-node: Row 4 — Services (الخدمات) — node 4695:19093 (h=382)
+
+const imgProperty1Iphone04Property2Image = "https://www.figma.com/api/mcp/asset/1c574c44-c83e-4483-94e2-b0a846aeec9b";
+const imgProperty1Image = "https://www.figma.com/api/mcp/asset/e0335f99-9c86-469b-a657-da595faf0588";
+const imgVector = "https://www.figma.com/api/mcp/asset/46f26eed-112e-49ca-8f2e-eea012404490";
+
+function Component({ className }: { className?: string }) {
+  return (
+    <div className={className || ""} data-name="Component 71" data-node-id="4698:9364">
+      <div className="h-[462px] relative w-[224px]" data-name="Property 1=iphone 04, Property 2=image" data-node-id="4698:9362">
+        <img alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgProperty1Iphone04Property2Image} />
+      </div>
+    </div>
+  );
+}
+
+function Component1({ className }: { className?: string }) {
+  return (
+    <div className={className || ""} data-name="Component 75" data-node-id="4698:10183">
+      <div className="relative size-[332px]" data-name="Property 1=image" data-node-id="4698:10181">
+        <img alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgProperty1Image} />
+      </div>
+    </div>
+  );
+}
+
+export default function Frame() {
+  return (
+    <div className="content-stretch flex gap-[10px] items-center px-[105px] relative size-full" data-node-id="4695:19093">
+      <div className="h-[382px] relative shrink-0 w-[331.292px]" data-node-id="4695:19094">
+        <Component1 className="absolute left-[27px] size-[332px] top-[50.71px]" />
+        <Component className="absolute h-[462px] left-[81.13px] top-[-60.84px] w-[224px]" />
+      </div>
+      <div className="h-[382px] overflow-clip relative rounded-[40px] shrink-0 w-[635px]" data-node-id="4695:19101">
+        <div className="absolute contents left-0 top-0" data-node-id="4695:19102">
+          <div className="absolute bottom-0 flex h-[382px] items-center justify-center left-0 w-[635px]">
+            <div className="-scale-y-100 flex-none rotate-180">
+              <div className="border-[#efb78f] border-[1.69px] border-solid h-[382px] rounded-[40px] w-[635px]" data-node-id="4695:19103" style={{ backgroundImage: "linear-gradient(143.02889509864275deg, rgba(254, 255, 239, 0.3) 5.2941%, rgba(255, 241, 228, 0.3) 11.366%, rgba(255, 239, 232, 0.3) 21.473%, rgba(250, 249, 247, 0.3) 50.796%)" }} />
+            </div>
+          </div>
+          <div className="absolute flex items-center justify-center right-[0.29px] size-[201.597px] top-0">
+            <div className="-scale-y-100 flex-none">
+              <div className="relative size-[201.597px]" data-name="Vector" data-node-id="4695:19104">
+                <img alt="" className="absolute block max-w-none size-full" src={imgVector} />
+              </div>
+            </div>
+          </div>
+          <div className="absolute content-stretch flex flex-col gap-[var(--other\/gap\/11,0px)] items-end left-[55px] pb-[var(--other\/gap\/13,32px)] top-[106px] w-[497px]" data-name="1" data-node-id="4695:19105">
+            <div className="content-stretch flex flex-col gap-[var(--other\/gap\/5,8px)] items-end not-italic relative shrink-0 text-right w-full whitespace-pre-wrap" data-node-id="4695:19106">
+              <p className="font-['IBM_Plex_Sans_Arabic:SemiBold',sans-serif] leading-[1.5] relative shrink-0 text-[30px] text-[color:var(--color\/dark\/500,#060613)] tracking-[-0.6px] w-full" dir="auto" data-node-id="4695:19107">{`الخدمات `}</p>
+              <div className="font-['IBM_Plex_Sans_Arabic:Regular',sans-serif] leading-[1.4] relative shrink-0 text-[18px] text-[color:var(--color-7,#795f3a)] w-full" data-node-id="4695:19108">
+                <p className="mb-0" dir="auto">
+                  معلومات شاملة عن وسائل النقل المتاحة، المواعيد، والمسارات بين المواقع المقدسة.
+                </p>
+                <p dir="auto">. يمكنك تضييق نطاق البحث بسرعة حسب الموقع والسعر والنوع والمرافق وغيرها. اعثر على منازل تلبي احتياجاتك تمامًا باستخدام أدوات بحث سهلة الاستخدام وبديهية مصممة لتوفير وقتك وتقديم نتائج ذات صلة على الفور.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}

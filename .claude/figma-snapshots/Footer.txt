@@ -1,0 +1,44 @@
+const imgVector = "https://www.figma.com/api/mcp/asset/cb9dab39-4605-48b4-b321-a44b900ef06f";
+const imgGroup = "https://www.figma.com/api/mcp/asset/9b556fc9-c99e-441c-ac75-254c6531b95d";
+const imgGroup1 = "https://www.figma.com/api/mcp/asset/b6cb3a98-d1df-4bee-8468-a56756ddddee";
+
+export default function Footer() {
+  return (
+    <div className="bg-[var(--color\/netural\/white,white)] relative size-full" data-name="Footer" data-node-id="4695:19417">
+      <div className="absolute content-stretch flex gap-[48px] h-[24px] items-start justify-end right-[100px] top-[35.42px] w-[1240px]" data-name="Copyright" data-node-id="4695:19423">
+        <div className="content-stretch flex flex-[1_0_0] gap-[48px] items-start min-h-px min-w-px relative" data-node-id="4695:19424">
+          <div className="content-stretch flex flex-col gap-[var(--other\/gap\/3,0px)] items-start relative shrink-0" data-node-id="4695:19425">
+            <div className="content-stretch flex gap-[20px] items-start relative shrink-0" data-node-id="4695:19426">
+              <div className="overflow-clip relative shrink-0 size-[24px]" data-name="Social icon" data-node-id="4695:19427">
+                <div className="absolute inset-[0_0_0.61%_0]" data-name="Vector" data-node-id="I4695:19427;22:15884">
+                  <img alt="" className="absolute block max-w-none size-full" src={imgVector} />
+                </div>
+              </div>
+              <div className="overflow-clip relative shrink-0 size-[24px]" data-name="Social icon" data-node-id="4695:19428">
+                <div className="absolute inset-[0_0.06%_0.02%_0]" data-name="Group" data-node-id="I4695:19428;22:15895">
+                  <img alt="" className="absolute block max-w-none size-full" src={imgGroup} />
+                </div>
+              </div>
+              <div className="overflow-clip relative shrink-0 size-[24px]" data-name="Social icon" data-node-id="4695:19429">
+                <div className="absolute inset-[4.17%_6.14%_4.17%_4.17%]" data-name="Group" data-node-id="I4695:19429;2854:10093">
+                  <img alt="" className="absolute block max-w-none size-full" src={imgGroup1} />
+                </div>
+              </div>
+            </div>
+          </div>
+          <div className="content-stretch flex font-['IBM_Plex_Sans_Arabic:Regular',sans-serif] gap-[var(--other\/gap\/11,24px)] items-center justify-end leading-[1.4] not-italic relative shrink-0 text-[16px] text-[color:var(--color\/dark\/500,#060613)] text-center" data-node-id="4695:19430">
+            <p className="relative shrink-0" dir="auto" data-node-id="4695:19431">
+              سياسة الخصوصية
+            </p>
+            <p className="relative shrink-0" dir="auto" data-node-id="4695:19432">
+              الشروط والأحكام
+            </p>
+          </div>
+        </div>
+        <p className="flex-[1_0_0] font-['IBM_Plex_Sans_Arabic:Regular',sans-serif] leading-[1.4] min-h-px min-w-px not-italic relative text-[16px] text-[color:var(--color\/dark\/500,#060613)] text-right whitespace-pre-wrap" dir="auto" data-node-id="4695:19433">{`جميع الحقوق محفوظة  © 2026.`}</p>
+      </div>
+    </div>
+  );
+}
+
+--- SCREENSHOT INCLUDED (see Figma MCP output_image) ---

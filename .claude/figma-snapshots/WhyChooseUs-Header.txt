@@ -1,0 +1,14 @@
+// Sub-node: Header — node 4695:19042 (y=80, h=108)
+
+export default function Frame() {
+  return (
+    <div className="content-stretch flex flex-col gap-[10px] items-start not-italic relative size-full text-center whitespace-pre-wrap" data-node-id="4695:19042">
+      <p className="font-['IBM_Plex_Sans_Arabic:SemiBold',sans-serif] leading-[1.4] relative shrink-0 text-[#036334] text-[48px] w-full" dir="auto" data-node-id="4695:19043">
+        لماذا تختارنا
+      </p>
+      <p className="font-['IBM_Plex_Sans_Arabic:Regular',sans-serif] leading-[1.2] relative shrink-0 text-[#66512d] text-[25.961px] w-full" dir="auto" data-node-id="4695:19044">
+        نقدم خدمات شاملة لجعل تجربة الحج والعمرة سلسة ومليئة بالروحانية
+      </p>
+    </div>
+  );
+}

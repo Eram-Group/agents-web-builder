@@ -2,6 +2,20 @@
 @source not "../.claude";
 
 @theme {
+  --color-primary: #036334;
+  --color-dark: #060613;
+  --color-accent-brown: #66512d;
+  --color-accent-peach: #efb78f;
+  --color-slate: #45556c;
+  --color-warm-brown: #795f3a;
+  --color-golden: #ffe16b;
+  --color-lime: #afc316;
+  --color-teal: #52a16f;
+  --color-dark-green: #106233;
+  --color-nav-brown: #63400f;
+  --color-gray-200: #dfdfdf;
+  --color-gray-300: #c8c8c8;
+  --color-gray-500: #a1a1a1;
   --font-sans: var(--font-sans);
 }
 
@@ -14,46 +28,4 @@ input,
 select,
 textarea {
   font-family: inherit;
-}
-
-@keyframes fadeInUp {
-  from {
-    opacity: 0;
-    transform: translateY(24px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-@keyframes float {
-  0%,
-  100% {
-    transform: translateY(0);
-  }
-  50% {
-    transform: translateY(-12px);
-  }
-}
-
-[data-reveal] {
-  opacity: 0;
-  transform: translateY(24px);
-  transition: opacity 0.6s ease-out, transform 0.6s ease-out;
-}
-
-[data-reveal].visible {
-  opacity: 1;
-  transform: translateY(0);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-  }
 }

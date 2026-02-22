@@ -1,0 +1,382 @@
+{
+  "figmaSource": {
+    "fileUrl": "https://www.figma.com/design/OuzpQ5HrhvdZACbZ5hZILb/Elmnsk?node-id=4695-18214&m=dev",
+    "fileKey": "OuzpQ5HrhvdZACbZ5hZILb",
+    "pageNodeId": "4695:18214"
+  },
+  "generatedAt": "2026-02-22T12:00:00Z",
+  "projectConfig": {
+    "framework": "Next.js 15",
+    "locales": ["ar", "en"],
+    "defaultLocale": "ar"
+  },
+  "globalTokens": {
+    "colors": {
+      "#036334": "primary",
+      "#060613": "dark",
+      "#66512d": "accent-brown",
+      "#efb78f": "accent-peach",
+      "#45556c": "slate",
+      "#795f3a": "warm-brown",
+      "#ffe16b": "golden",
+      "#afc316": "lime",
+      "#52a16f": "teal",
+      "#106233": "dark-green",
+      "#63400f": "nav-brown",
+      "#dfdfdf": "gray-200",
+      "#c8c8c8": "gray-300",
+      "#a1a1a1": "gray-500"
+    },
+    "fonts": {
+      "ar": {
+        "family": "IBM Plex Sans Arabic",
+        "weights": [400, 500, 600, 700]
+      },
+      "en": {
+        "family": "Inter",
+        "weights": [400, 500, 600, 700]
+      }
+    }
+  },
+  "sharedImages": [
+    {
+      "codePath": "/images/shared/logo.svg",
+      "figmaAssetUrl": "https://www.figma.com/api/mcp/asset/edd409ee-f901-4d18-a3ed-d337801b8d42",
+      "description": "Almansk green mosque/minaret logo"
+    },
+    {
+      "codePath": "/images/shared/google-play-badge.svg",
+      "figmaAssetUrl": "https://www.figma.com/api/mcp/asset/cb378eaf-26a9-4825-8f24-a593bb171200",
+      "description": "Google Play store badge (placeholder — has Dutch text)"
+    },
+    {
+      "codePath": "/images/shared/app-store-badge.svg",
+      "figmaAssetUrl": "https://www.figma.com/api/mcp/asset/3fa0103a-129e-418b-b552-ebece446c122",
+      "description": "Apple App Store badge"
+    }
+  ],
+  "sharedComponents": [],
+  "pageContext": "Hajj/Umrah mobile app landing page (Almansk / المناسك الذكي). Container: max-w-7xl mx-auto px-6 lg:px-24. Section heading: text-5xl font-semibold text-primary. Subtitle: text-xl text-accent-brown. Button: green gradient (lime → teal → dark-green) with rounded-full. Card: rounded-[2rem] border border-accent-peach with subtle warm gradient bg. Section spacing: py-20. Project purpose: Islamic spiritual travel companion app for Hajj and Umrah pilgrimages.",
+  "sections": [
+    {
+      "order": 1,
+      "name": "Hero Section",
+      "componentName": "HeroSection",
+      "figmaNodeId": "4703:384",
+      "componentPath": "components/sections/HeroSection.tsx",
+      "figmaSnapshotPath": ".claude/figma-snapshots/HeroSection.txt",
+      "images": [
+        {
+          "codePath": "/images/hero/hero-bg.png",
+          "figmaAssetUrl": "https://www.figma.com/api/mcp/asset/d3650b95-290e-44ee-b22c-1c65d3208f54",
+          "type": "background",
+          "description": "Full-width warm golden background with mosque scenery"
+        },
+        {
+          "codePath": "/images/hero/hero-phone-mockup.png",
+          "figmaAssetUrl": "https://www.figma.com/api/mcp/asset/25e1a50b-81ca-486f-b9f1-b13ad691bd81",
+          "type": "mockup",
+          "description": "Phone mockup with compass app screens"
+        },
+        {
+          "codePath": "/images/hero/arrow-down-icon.svg",
+          "figmaAssetUrl": "https://www.figma.com/api/mcp/asset/e403122f-f3a5-4e84-8a6b-5e36fe45f126",
+          "type": "icon",
+          "description": "Dropdown arrow for language selector"
+        }
+      ],
+      "notes": "Header uses Figma -scale-y-100 rotate-180 transforms — these are RTL rendering artifacts, build a normal horizontal nav. Phone mockup on the start side, text on the end side. Store badges from shared assets.",
+      "needsClientDirective": false,
+      "contentNotes": [],
+      "warnings": [
+        "Google Play badge has Dutch text — use shared badge asset as placeholder"
+      ]
+    },
+    {
+      "order": 2,
+      "name": "Key Features Grid",
+      "componentName": "KeyFeatures",
+      "figmaNodeId": "4698:8795",
+      "componentPath": "components/sections/KeyFeatures.tsx",
+      "figmaSnapshotPath": ".claude/figma-snapshots/KeyFeatures.txt",
+      "images": [
+        {
+          "codePath": "/images/key-features/icon-insurance.svg",
+          "figmaAssetUrl": "https://www.figma.com/api/mcp/asset/5f011797-ad77-4479-80fe-80e8240c4b7a",
+          "type": "icon",
+          "description": "Comprehensive insurance icon"
+        },
+        {
+          "codePath": "/images/key-features/icon-guidance.svg",
+          "figmaAssetUrl": "https://www.figma.com/api/mcp/asset/ba878856-ae41-48d7-bf2f-780af829887b",
+          "type": "icon",
+          "description": "Expert guidance icon"
+        },
+        {
+          "codePath": "/images/key-features/icon-accommodation.svg",
+          "figmaAssetUrl": "https://www.figma.com/api/mcp/asset/0f6ec555-c0d5-4248-90f8-44972b99a558",
+          "type": "icon",
+          "description": "Luxury accommodation icon"
+        },
+        {
+          "codePath": "/images/key-features/icon-flights.svg",
+          "figmaAssetUrl": "https://www.figma.com/api/mcp/asset/4af981c0-fbfb-474d-848b-a587b11f40fa",
+          "type": "icon",
+          "description": "Direct flights icon"
+        },
+        {
+          "codePath": "/images/key-features/icon-support.svg",
+          "figmaAssetUrl": "https://www.figma.com/api/mcp/asset/4dd8d3bb-f51b-4647-a51d-4efddbdc8d14",
+          "type": "icon",
+          "description": "24/7 support icon"
+        },
+        {
+          "codePath": "/images/key-features/icon-packages.svg",
+          "figmaAssetUrl": "https://www.figma.com/api/mcp/asset/abe01a5c-9e49-40da-a814-7ecc72386737",
+          "type": "icon",
+          "description": "All-inclusive packages icon"
+        },
+        {
+          "codePath": "/images/key-features/icon-scheduling.svg",
+          "figmaAssetUrl": "https://www.figma.com/api/mcp/asset/80c8ccfd-ea1a-4a13-9479-6f33f052e9c2",
+          "type": "icon",
+          "description": "Flexible scheduling icon"
+        },
+        {
+          "codePath": "/images/key-features/icon-tours.svg",
+          "figmaAssetUrl": "https://www.figma.com/api/mcp/asset/ae50c047-83ee-45f6-a6c2-d9bfca2265da",
+          "type": "icon",
+          "description": "Visit tours icon"
+        },
+        {
+          "codePath": "/images/key-features/card-bg-pattern.png",
+          "figmaAssetUrl": "https://www.figma.com/api/mcp/asset/d33db9c9-5e02-4a29-95cf-56ea7b7d44db",
+          "type": "decorative",
+          "description": "Subtle Islamic geometric pattern for feature card backgrounds"
+        }
+      ],
+      "notes": "8 feature cards in a 4x2 grid with 32px gap. Each card has rounded-[34px] corners. Same card-bg-pattern used for all 8. Icon sits in a gradient pill container at the top-end corner.",
+      "needsClientDirective": false,
+      "contentNotes": [],
+      "warnings": []
+    },
+    {
+      "order": 3,
+      "name": "How It Works",
+      "componentName": "HowItWorks",
+      "figmaNodeId": "4698:9116",
+      "componentPath": "components/sections/HowItWorks.tsx",
+      "figmaSnapshotPath": ".claude/figma-snapshots/HowItWorks.txt",
+      "images": [
+        {
+          "codePath": "/images/how-it-works/how-it-works-bg.png",
+          "figmaAssetUrl": "https://www.figma.com/api/mcp/asset/f2c6d93e-975a-49d7-8643-ee7accbfffe4",
+          "type": "background",
+          "description": "Dark green/golden gradient background with mosque silhouette"
+        },
+        {
+          "codePath": "/images/how-it-works/how-it-works-phone.png",
+          "figmaAssetUrl": "https://www.figma.com/api/mcp/asset/96b644a4-68d2-4e0c-b7c3-0d30077b97d6",
+          "type": "mockup",
+          "description": "Phone mockup showing Umrah steps interface"
+        }
+      ],
+      "notes": "Instance node. 6 steps in two columns flanking a center phone. Steps 1-3 on the end side, steps 4-6 on the start side. Each step has a white 20% opacity bottom border divider.",
+      "needsClientDirective": false,
+      "contentNotes": [
+        "All step titles and descriptions use real-estate template text — rewrite for Hajj/Umrah context. 6 steps describing app workflow."
+      ],
+      "warnings": []
+    },
+    {
+      "order": 4,
+      "name": "Why Choose Us",
+      "componentName": "WhyChooseUs",
+      "figmaNodeId": "4695:19040",
+      "componentPath": "components/sections/WhyChooseUs.tsx",
+      "figmaSnapshotPath": ".claude/figma-snapshots/WhyChooseUs.txt",
+      "images": [
+        {
+          "codePath": "/images/why-choose-us/iphone-compass.png",
+          "figmaAssetUrl": "https://www.figma.com/api/mcp/asset/227cd366-aa65-4b31-b77d-fdc21fb3d37b",
+          "type": "mockup",
+          "description": "iPhone showing Qibla compass screen (Row 1)"
+        },
+        {
+          "codePath": "/images/why-choose-us/phone-bg-circle.png",
+          "figmaAssetUrl": "https://www.figma.com/api/mcp/asset/d2a74dc9-35b0-4ff3-86db-5943b9ed9e0a",
+          "type": "decorative",
+          "description": "Circular gradient background behind phone mockups"
+        },
+        {
+          "codePath": "/images/why-choose-us/card-ornament-left.svg",
+          "figmaAssetUrl": "https://www.figma.com/api/mcp/asset/cb343f49-f08c-4d82-8aed-0d1d16d94ca7",
+          "type": "decorative",
+          "description": "Islamic geometric ornament for card corners (rows 1 & 3)"
+        },
+        {
+          "codePath": "/images/why-choose-us/iphone-hajj-guide.png",
+          "figmaAssetUrl": "https://www.figma.com/api/mcp/asset/23396083-d7e8-427c-ae90-0d77e98541b1",
+          "type": "mockup",
+          "description": "iPhone showing Hajj guide steps (Row 2)"
+        },
+        {
+          "codePath": "/images/why-choose-us/card-ornament-right.svg",
+          "figmaAssetUrl": "https://www.figma.com/api/mcp/asset/8548ceb9-bdd1-4b29-94be-ed8254f90ac9",
+          "type": "decorative",
+          "description": "Islamic geometric ornament for card corners (rows 2 & 4)"
+        },
+        {
+          "codePath": "/images/why-choose-us/iphone-trip-management.png",
+          "figmaAssetUrl": "https://www.figma.com/api/mcp/asset/4e8060bf-48f4-46aa-809b-5075944372ad",
+          "type": "mockup",
+          "description": "iPhone showing trip management screen (Row 3)"
+        },
+        {
+          "codePath": "/images/why-choose-us/iphone-services.png",
+          "figmaAssetUrl": "https://www.figma.com/api/mcp/asset/1c574c44-c83e-4483-94e2-b0a846aeec9b",
+          "type": "mockup",
+          "description": "iPhone showing telecom services screen (Row 4)"
+        },
+        {
+          "codePath": "/images/why-choose-us/section-bg-ornament.svg",
+          "figmaAssetUrl": "https://www.figma.com/api/mcp/asset/de62575b-bdf1-4fb1-964c-e8a0149cc436",
+          "type": "decorative",
+          "description": "Large Islamic ornament at top-end of section background"
+        }
+      ],
+      "notes": "Section >1500px. 4 alternating rows: rows 1&3 text-card on start + phone on end; rows 2&4 phone on start + text-card on end. Phone mockups overflow containers with negative insets. Cards have rounded-[40px] with gradient border and warm bg. Each card has a decorative ornament. Use phone-bg-circle for all rows.",
+      "needsClientDirective": false,
+      "contentNotes": [
+        "Card descriptions contain real-estate filler text. Only the first sentence of each card is real. Rewrite all 4 card descriptions for Hajj/Umrah context: Smart Compass, Hajj & Umrah Guide, Trip Management, Services."
+      ],
+      "warnings": [
+        "Row 3 phone-bg-circle rendered with edit variant — use same phone-bg-circle.png from Row 1"
+      ],
+      "subNodes": [
+        "4695:19042",
+        "4695:19046",
+        "4695:19062",
+        "4695:19076",
+        "4695:19093"
+      ]
+    },
+    {
+      "order": 5,
+      "name": "Contact Form",
+      "componentName": "ContactForm",
+      "figmaNodeId": "4695:19109",
+      "componentPath": "components/sections/ContactForm.tsx",
+      "figmaSnapshotPath": ".claude/figma-snapshots/ContactForm.txt",
+      "images": [
+        {
+          "codePath": "/images/contact-form/contact-form-hero.png",
+          "figmaAssetUrl": "https://www.figma.com/api/mcp/asset/e48bf911-7cbf-4066-96c4-cbaebe88c3c6",
+          "type": "photo",
+          "description": "Travelers at airport terminal with rounded corners"
+        },
+        {
+          "codePath": "/images/contact-form/contact-form-corner-pattern.svg",
+          "figmaAssetUrl": "https://www.figma.com/api/mcp/asset/adc86f0d-ddc3-4868-b894-1a722a1bb5d2",
+          "type": "decorative",
+          "description": "Islamic geometric pattern for section top-start corner"
+        },
+        {
+          "codePath": "/images/contact-form/arrow-icon.svg",
+          "figmaAssetUrl": "https://www.figma.com/api/mcp/asset/0fedb4c2-1beb-4ee6-800b-cc7c210d5a16",
+          "type": "icon",
+          "description": "Arrow icon inside submit button"
+        }
+      ],
+      "notes": "Two-column layout: form on start side, large rounded image on end side with text overlay. Button has a purple circle (#403bf0) around arrow — replace with green to match brand. Textarea has character counter. Subtle warm gradient background with peach border.",
+      "needsClientDirective": true,
+      "contentNotes": [
+        "Email placeholder is generic — use appropriate placeholder. Right panel shows CTA text overlay on image."
+      ],
+      "warnings": [
+        "Button arrow circle uses non-brand purple (#403bf0) — use green/white instead"
+      ]
+    },
+    {
+      "order": 6,
+      "name": "Partners CTA",
+      "componentName": "PartnersCta",
+      "figmaNodeId": "4698:10070",
+      "componentPath": "components/sections/PartnersCta.tsx",
+      "figmaSnapshotPath": ".claude/figma-snapshots/PartnersCta.txt",
+      "images": [
+        {
+          "codePath": "/images/partners-cta/partners-cta-bg.png",
+          "figmaAssetUrl": "https://www.figma.com/api/mcp/asset/71ddf5ec-d67f-414b-8f86-18b24c758f1f",
+          "type": "background",
+          "description": "Warm golden/sandy background with Islamic patterns"
+        },
+        {
+          "codePath": "/images/partners-cta/partners-cta-phones.png",
+          "figmaAssetUrl": "https://www.figma.com/api/mcp/asset/df64ca0a-b61c-478e-9d52-2b8d6da92a9f",
+          "type": "mockup",
+          "description": "Two phone mockups showing Almansk app screens"
+        },
+        {
+          "codePath": "/images/partners-cta/phone-icon.svg",
+          "figmaAssetUrl": "https://www.figma.com/api/mcp/asset/8658c668-4d7a-46f5-8a8d-b94deb61f065",
+          "type": "icon",
+          "description": "Phone call icon for contact info"
+        },
+        {
+          "codePath": "/images/partners-cta/email-icon.svg",
+          "figmaAssetUrl": "https://www.figma.com/api/mcp/asset/8560ac3b-37a1-4fdb-8ada-01bf32fb0796",
+          "type": "icon",
+          "description": "Email envelope icon for contact info"
+        },
+        {
+          "codePath": "/images/partners-cta/whatsapp-icon.svg",
+          "figmaAssetUrl": "https://www.figma.com/api/mcp/asset/19019ea4-e9b3-4530-b8ff-05fe7188ae1b",
+          "type": "icon",
+          "description": "WhatsApp icon for contact info"
+        }
+      ],
+      "notes": "Instance node. Phone mockups overlap top edge. Use shared logo (not fragmented PartnersCta version). Use shared store badges. Right side has 3 content groups: quick links, contact info (phone/email/WhatsApp with icons), and store badges.",
+      "needsClientDirective": false,
+      "contentNotes": [
+        "Contact info uses placeholder data (phone, email from different brand). Rewrite with Almansk-appropriate placeholder contact information."
+      ],
+      "warnings": [
+        "Logo is fragmented into 4 layers — use shared /images/shared/logo.svg instead",
+        "Google Play badge has Dutch text — use shared badge asset as placeholder"
+      ]
+    },
+    {
+      "order": 7,
+      "name": "Footer",
+      "componentName": "Footer",
+      "figmaNodeId": "4695:19417",
+      "componentPath": "components/sections/Footer.tsx",
+      "figmaSnapshotPath": ".claude/figma-snapshots/Footer.txt",
+      "images": [
+        {
+          "codePath": "/images/footer/social-facebook.svg",
+          "figmaAssetUrl": "https://www.figma.com/api/mcp/asset/cb9dab39-4605-48b4-b321-a44b900ef06f",
+          "type": "icon",
+          "description": "Facebook social icon"
+        },
+        {
+          "codePath": "/images/footer/social-instagram.svg",
+          "figmaAssetUrl": "https://www.figma.com/api/mcp/asset/9b556fc9-c99e-441c-ac75-254c6531b95d",
+          "type": "icon",
+          "description": "Instagram social icon"
+        },
+        {
+          "codePath": "/images/footer/social-x.svg",
+          "figmaAssetUrl": "https://www.figma.com/api/mcp/asset/b6cb3a98-d1df-4bee-8468-a56756ddddee",
+          "type": "icon",
+          "description": "X (Twitter) social icon"
+        }
+      ],
+      "notes": "Simple 87px tall footer with single row. Start side: 3 social icons. Center: privacy/terms links. End side: copyright text. May need a top border separator.",
+      "needsClientDirective": false,
+      "contentNotes": [],
+      "warnings": []
+    }
+  ]
+}
