@@ -7,9 +7,10 @@
   "properties": {
     "figmaSource": {
       "type": "object",
-      "required": ["fileUrl", "pageNodeId"],
+      "required": ["fileUrl", "fileKey", "pageNodeId"],
       "properties": {
         "fileUrl": { "type": "string" },
+        "fileKey": { "type": "string", "description": "Extracted from fileUrl. Used by build agents for Figma API calls." },
         "pageNodeId": { "type": "string" }
       }
     },
@@ -24,13 +25,7 @@
       "properties": {
         "framework": { "type": "string", "description": "e.g., 'Next.js 15'" },
         "language": { "type": "string", "description": "HTML lang attribute value, e.g., 'ar', 'en'" },
-        "direction": { "type": "string", "enum": ["rtl", "ltr"], "description": "HTML dir attribute value" },
-        "usesLangProp": { "type": "boolean", "description": "Whether components should accept a lang prop for multilingual support" },
-        "languages": {
-          "type": "array",
-          "items": { "type": "string" },
-          "description": "Supported languages, e.g., ['ar', 'en']"
-        }
+        "direction": { "type": "string", "enum": ["rtl", "ltr"], "description": "HTML dir attribute value" }
       }
     },
     "globalTokens": {
@@ -80,6 +75,10 @@
           "componentName": { "type": "string" },
           "figmaNodeId": { "type": "string" },
           "componentPath": { "type": "string" },
+          "figmaSnapshotPath": {
+            "type": "string",
+            "description": "Path to cached get_design_context output. Build agents read this instead of calling Figma API."
+          },
           "images": {
             "type": "array",
             "items": {
@@ -95,21 +94,25 @@
               }
             }
           },
-          "textContent": {
-            "type": "object",
-            "description": "Key text strings extracted from this section. Free-form — use whatever keys make sense (e.g., heading, cards[], questions[], etc.).",
-            "additionalProperties": true
+          "notes": {
+            "type": "string",
+            "description": "Brief notes about non-obvious aspects: sub-node IDs, client directive needs, shared asset hints, gotchas."
           },
-          "layoutNotes": { "type": "string" },
           "needsClientDirective": { "type": "boolean", "default": false },
+          "contentNotes": {
+            "type": "array",
+            "items": { "type": "string" },
+            "description": "Content rewriting guidance for build agents (extracted from CONTENT: issues). E.g., 'Body text is real estate — rewrite for Hajj/Umrah'."
+          },
           "warnings": {
             "type": "array",
-            "items": { "type": "string" }
+            "items": { "type": "string" },
+            "description": "Structural warnings only (not content issues)."
           },
           "subNodes": {
             "type": "array",
             "items": { "type": "string" },
-            "description": "For tall sections (>1500px): list of child node IDs that build agents should fetch individually via get_design_context instead of calling the main figmaNodeId (which would truncate)."
+            "description": "For tall sections (>1500px): list of child node IDs that build agents should fetch individually instead of calling the main figmaNodeId (which would truncate)."
           }
         }
       }

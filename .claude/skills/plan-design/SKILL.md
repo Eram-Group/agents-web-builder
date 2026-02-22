@@ -3,6 +3,7 @@ name: plan-design
 description: Analyze a Figma design, set up the project (layout, fonts, design tokens), organize all assets by section, detect issues, and produce a design manifest for the build-design skill. Use when invoking "/plan-design".
 disable-model-invocation: true
 argument-hint: <figma-url-or-node-id>
+compatibility: Claude Code. Requires Figma MCP server.
 ---
 
 # Plan Design
@@ -16,15 +17,13 @@ Analyze a Figma page, set up the project, organize assets, and produce `.claude/
 
 ## Phase 1: Gather & Review
 
-Get ALL content from every section, analyze everything for issues, and present a single comprehensive report before doing anything else.
-
 ### 1.1 Parse Input & Get Overview
 
-Extract the Figma node ID from `$ARGUMENTS` (URL `node-id` param or raw ID, normalize `-` to `:`).
+Extract the Figma **fileKey** and **nodeId** from `$ARGUMENTS` (fileKey from the URL path, nodeId from the `node-id` param, normalize `-` to `:`).
 
 ```
-get_screenshot(nodeId="<page-id>")
-get_metadata(nodeId="<page-id>")
+get_screenshot(nodeId="<page-id>", fileKey="<file-key>")
+get_metadata(nodeId="<page-id>", fileKey="<file-key>")
 ```
 
 NEVER call `get_design_context` on a full page — always use `get_metadata` first.
@@ -33,54 +32,47 @@ NEVER call `get_design_context` on a full page — always use `get_metadata` fir
 
 From the metadata, enumerate top-level sections. Record: display name, PascalCase component name, node ID, node type (frame vs instance), approximate height, visual order.
 
-**Naming**: Choose the clearest display name using heading text, visual purpose, content type, or Figma layer name — whichever is most descriptive. Names must be unique. Figma layer names can inform but are not authoritative.
+**Naming**: Choose the clearest display name using heading text, visual purpose, content type, or Figma layer name — whichever is most descriptive. Names must be unique.
 
 **Instance nodes**: Appear as leaf nodes in metadata with no children. Their internals are only visible via `get_design_context`.
 
 ### 1.3 Parallel Section Gathering
 
-Spawn one Task agent per section **in a single message** (all launch simultaneously). Use `subagent_type="Explore"` — agents only read Figma data, no file editing.
+Batch sections into 2-4 Task agents **launched in a single message**. Use `subagent_type="Explore"`.
 
-Each agent receives:
+Batch sections across agents as you see fit — balance parallelism with prompt size.
+
+Each agent receives (common instructions once, then list of sections):
 
 ```
-Analyze Figma section "<section-name>" (node ID: <section-node-id>).
-This page uses the "image" variant — all components should show their flattened "image" property.
+Analyze these Figma sections. Only analyze the "image" variant code path.
 
-**Steps:**
-1. Call `get_design_context(nodeId="<section-node-id>")`.
-2. Call `get_screenshot(nodeId="<section-node-id>")`.
-3. If the section is >1500px tall, use `get_metadata` to split into sub-nodes and fetch each via `get_design_context`. **Record the sub-node IDs** in your output (under LAYOUT) so they can be saved in the manifest for build agents.
-4. The design context may return code with conditional rendering for both "edit" and "image" variants. ONLY analyze the code path where the property equals "image". Ignore all code, images, colors, and layout from the "edit" branch entirely.
+**Steps (per section):**
+1. Call `get_design_context(nodeId="<node-id>", fileKey="<file-key>")`.
+2. If the section is >1500px tall, use `get_metadata` to split into sub-nodes and fetch each via `get_design_context`. Record the sub-node IDs in NOTES.
+3. If design context has "edit"/"image" variant branching, ONLY analyze the "image" path.
 
-**Issue detection — run these checks:**
+**Issue detection (per section):**
 
-1. **Multi-layer image scan:**
-   a. Find every `<img>` tag in the design context output.
-   b. For each `<img>`, identify its nearest parent `<div>` with explicit dimensions (w-[Xpx], h-[Ypx], size-[Xpx]).
-   c. Group images that share the same parent container.
-   d. If a parent container is ≤300px in either dimension AND has 2+ `<img>` tags → **BLOCKER**.
-   e. If a parent container is >300px in both dimensions and images are at different positions → valid layout, not a blocker.
-   Common fragments: logos, icons, badges, phone mockups with separate frame/screen/notch layers.
+1. **Multi-layer image scan:** Find `<img>` tags, group by parent container. Parent ≤300px with 2+ images → BLOCKER (fragmented asset: logos, icons, badges, phone mockups). Parent >300px with multiple images → valid layout.
 
-2. **Screenshot cross-check:** Compare the screenshot with the design context. If the screenshot shows a single cohesive visual (logo, icon, badge) but the code has multiple `<img>` tags composing it → fragment, apply scan above.
+2. **Screenshot cross-check:** Screenshot shows a single visual but code has multiple `<img>` tags composing it → fragmented, apply scan above.
 
-3. **Wrong-language content:**
-   a. Check ALL image assets for baked-in text (badges, buttons, banners). Zoom into the screenshot or read the image URL description to verify language.
-   b. Store badges (App Store, Google Play) are common offenders — verify the badge text matches the project language.
-   c. Text in the wrong language baked into images → **BLOCKER**.
+3. **Wrong-language content:** Check image assets for baked-in text (badges, banners). Store badges (App Store, Google Play) are common offenders. Wrong language → BLOCKER.
 
-4. **Content issues:** Template text, placeholder data, wrong-industry copy → tag with prefix `CONTENT:` in the warnings list (e.g., "CONTENT: Body text is real estate — rewrite for Hajj/Umrah"). Do NOT report these as blockers.
+4. **Content issues:** Template text, placeholder data, wrong-industry copy → CONTENT (not a blocker).
 
-5. **Layout notes:** Interactive elements needing "use client", complex positioning patterns → note as **WARNING**.
+5. **Layout notes:** Interactive elements needing "use client", complex patterns → WARNING.
 
-**Return your findings in EXACTLY this format (no prose, no extra sections):**
+**Sections to analyze:**
+1. "<section-name-A>" (node: <node-id-A>)
+2. "<section-name-B>" (node: <node-id-B>)
 
+**Return in EXACTLY this format (repeat per section with header):**
+
+=== <section-name> ===
 IMAGES:
 - [url] | [description] | [dimensions if known]
-
-TEXT:
-- [element]: "[text string]"
 
 COLORS (from "image" variant only):
 - [hex] | [usage]
@@ -88,40 +80,38 @@ COLORS (from "image" variant only):
 FONTS:
 - [family] | [weight] | [sizes]
 
-BLOCKERS:
-- [issue] | [component name] | [node ID] | [details]
+ISSUES:
+- BLOCKER: [description] | [node ID]
+- WARNING: [description]
+- CONTENT: [description]
 (or "None")
 
-WARNINGS:
-- [issue] | [details]
+NOTES:
+- Sub-node IDs (if section >1500px): [list]
+- Needs "use client": [yes/no, why]
+- Shared asset references: [any refs to shared images]
+- Gotchas: [anything build agent can't see from Figma alone]
 (or "None")
-
-LAYOUT:
-- [key pattern, one line each]
-
-UI PATTERNS:
-- Section padding: [value]
-- Heading: [size + weight]
-- Subtitle: [size + weight]
-- Button: [height, radius, style]
-- Card: [radius, border, padding]
-(report what exists in this section, skip what doesn't)
 ```
 
 ### 1.4 Aggregate & Build Token Maps
 
-Parse each agent's structured output, then:
+Parse each agent's structured output:
 
-- **Colors**: Merge all hex values from the COLORS section of each agent. Deduplicate. 3+ occurrences across sections → semantic token name (e.g., `primary`, `gold`). One-off colors noted as arbitrary values. Discard any colors that appear to come from "edit" variants (if an agent accidentally included them).
-- **Fonts**: Union of all family + weight + size combinations from FONTS sections.
-- **Shared images**: Compare IMAGES URLs across all agents. Same URL in 2+ sections → `shared/`.
-- **Blockers**: Collect all items from BLOCKERS sections. These gate the workflow — user must fix in Figma.
-- **Warnings**: Collect all items from WARNINGS sections, including CONTENT:-prefixed items. CONTENT: warnings are NOT shown to the user — record silently in manifest for build agents.
-- **Page context**: Merge UI PATTERNS from all agents. For each pattern type, pick the most common value and snap to Tailwind's standard scale (e.g., `py-[80px]` → `py-20`). Write a concise `pageContext` string covering: section spacing, container, heading scale, button style, card style. Store in manifest.
+- **Colors**: Merge from all agents. Frequently used colors → semantic tokens. One-offs as arbitrary values.
+- **Fonts**: Union all family + weight + size combinations.
+- **Shared images**: Same URL in 2+ agents → `shared/`.
+- **Issues**: Split by prefix — `BLOCKER:` gates workflow, `WARNING:` stored in manifest, `CONTENT:` stored in `contentNotes[]` (not shown to user).
+
+### 1.4a Cache Figma Snapshots
+
+Call `get_design_context(fileKey="<file-key>")` for each section and write raw output to `.claude/figma-snapshots/<ComponentName>.txt`. For sections with sub-nodes (identified in agent NOTES), also save `<ComponentName>-<subNodeId>.txt`. Record paths in manifest `figmaSnapshotPath`.
+
+Derive `pageContext` from the first 2 snapshots: section spacing, container width, heading scale, button style, card style. Snap to Tailwind scale. Include `projectPurpose`.
 
 ### 1.5 Present Comprehensive Report
 
-Present ONE report covering everything:
+Present ONE report:
 
 ```
 ## Sections (N total)
@@ -149,12 +139,9 @@ Detected: <languages>. Direction: <ltr/rtl>. Change?
 Proceed after resolving blockers?
 ```
 
-**Content issues** (template text, placeholder data, wrong-industry copy) are NOT presented to the user. Record them silently in each section's `warnings` array with a `CONTENT:` prefix (e.g., "CONTENT: Body text is real estate template — write Hajj/Umrah content"). Build agents handle these automatically.
+**Content issues** are NOT presented to the user. Record in `contentNotes[]`. Build agents handle them.
 
-```
-```
-
-Wait for user to confirm sections, language, and resolve all blockers. Re-fetch affected sections if changes were made in Figma.
+Wait for user to confirm sections, language, and resolve blockers. Re-fetch affected sections if changes were made.
 
 ---
 
@@ -164,12 +151,12 @@ Wait for user to confirm sections, language, and resolve all blockers. Re-fetch 
 
 Organize into `public/images/<section-kebab>/` per section, `public/images/shared/` for cross-section images.
 
-**Post-download validation (run for ALL images):**
+Download all images efficiently (parallel recommended). Do NOT spawn sub-agents for downloads.
+
+**Post-download validation:**
 1. Verify each file exists and is non-zero
-2. Check actual file type vs extension using `file <path>`:
-   - If `file` reports "SVG" but extension is `.png` → rename to `.svg`
-   - If `file` reports "PNG/JPEG/WebP" but extension doesn't match → rename to correct extension
-3. Update the manifest image paths to reflect any renames
+2. Check actual file type vs extension using `file <path>` — rename mismatches
+3. Update manifest image paths to reflect any renames
 4. Log: "Downloaded N images. Renamed X files with mismatched extensions."
 
 ### 2.2 Create Project Files
@@ -180,13 +167,13 @@ Organize into `public/images/<section-kebab>/` per section, `public/images/share
    * { font-family: var(--font-sans); }
    button, input, select, textarea { font-family: inherit; }
    ```
-   (Form elements need explicit reset — browser UA stylesheets override `*`.)
 3. **Component placeholders**: One per section
 4. **`app/page.tsx`**: Import and render all sections in visual order
+5. **`lib/use-scroll-reveal.ts`**: `"use client"` hook that observes `[data-reveal]` elements and adds `.visible` class when they scroll into view (one-time trigger).
 
 ### 2.3 Write Manifest
 
-Create `.claude/design-manifest.json` per `references/manifest-schema.json`. The manifest must be self-contained — a build agent needs ONLY the manifest + Figma node ID.
+Create `.claude/design-manifest.json` per `references/manifest-schema.json`.
 
 ### 2.4 Verify & Summarize
 
@@ -194,16 +181,15 @@ Create `.claude/design-manifest.json` per `references/manifest-schema.json`. The
 npm run dev
 ```
 
-Present: section count, image count per section, token count, warnings, and: "Manifest ready. Run `/build-design` to start."
+Present: section count, image count, token count, warnings, and: "Manifest ready. Run `/build-design` to start."
 
 ---
 
 ## Rules
 
-- NEVER `get_design_context` on a full page — always per section or smaller
+- NEVER `get_design_context` on a full page — per section or smaller only
 - ALWAYS "image" variant, never "edit"
-- Section names should be unique and descriptive — use heading text, visual purpose, or layer name as appropriate
-- Instance nodes need `get_design_context` to see internals — metadata alone shows nothing
-- Manifest must be self-contained
-- Do NOT write component implementation code — only placeholders
+- Section names must be unique and descriptive
+- Instance nodes need `get_design_context` to see internals
+- Do NOT write component code — only placeholders
 - Do NOT start building — stop after manifest

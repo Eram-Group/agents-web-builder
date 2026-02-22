@@ -3,7 +3,7 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   title: "My App",
-  description: "A Next.js application",
+  description: "Built with Next.js",
 };
 
 export default function RootLayout({

@@ -14,7 +14,8 @@ Always run plan-design first. Never run build-design without a valid manifest.
 All project-specific configuration (layout, fonts, colors, language, direction, design tokens) is set up by `/plan-design` based on the Figma design and stored in `.claude/design-manifest.json`. Read the manifest for:
 - Color token map and font configuration
 - Section list with component paths and image paths
-- Layout notes and build warnings per section
+- Notes, content rewriting guidance, and build warnings per section
+- Figma snapshot paths for cached design context
 - Language and directionality settings
 
 ## General Conventions
@@ -26,7 +27,7 @@ All project-specific configuration (layout, fonts, colors, language, direction, 
 
 ### Styling
 - Use Tailwind `@theme` token classes from `globals.css`, never hardcoded hex values for known tokens.
-- Standard container pattern: `<div className="mx-auto max-w-7xl px-6 lg:px-24">`.
+- Use a consistent container pattern across all sections.
 - Do not use fixed pixel widths from Figma (e.g., `w-[1440px]`). Use responsive classes.
 - Let content determine section height - do not set fixed heights from Figma.
 
@@ -36,6 +37,11 @@ All project-specific configuration (layout, fonts, colors, language, direction, 
 - Naming: kebab-case, descriptive (`hero-bg.png`, not `image108.png`).
 - In Figma, always select the "image" variant (pre-flattened), never the "edit" variant.
 - Never leave `localhost:3845` URLs in code.
+
+### Figma Snapshots
+- `/plan-design` caches raw `get_design_context` output in `.claude/figma-snapshots/`.
+- `/build-design` agents read these files instead of calling the Figma API.
+- Regenerated each time `/plan-design` runs.
 
 ## Plugins
 
